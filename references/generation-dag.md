@@ -5,24 +5,33 @@
 Backend and compiler; recommended DAG; dependency consistency; canonical plus
 family anchor; acceptance and selective reruns; negative constraints; cleanup.
 
-## Built-in Backend
+## Delegating to the General-Purpose `generate-image` Engine
 
-Compile and run brand DAGs through the bundled tools:
+`generate-brand-vi` does **not** reimplement image-generation providers, concurrency limiters, or DAG schedulers. Instead, it compiles or authors declarative DAG files and delegates execution to the companion `generate-image` skill (`--dag-file` v3):
 
 ```bash
+# 1. Compile from brand-image-spec.json (exploration | production | pages)
 python3 scripts/compile_brand_image_dag.py \
   --spec /path/to/project/resources/brand/brand-image-spec.json \
   --stage exploration \
   --output /path/to/project/resources/brand/brand-vi-exploration-dag.yaml
+
+# 2. Free dry-run plan (validates acyclic graph, stages, task count, and cost)
 python3 scripts/run_brand_image_dag.py --repo /path/to/project
-python3 scripts/run_brand_image_dag.py --repo /path/to/project --execute
+
+# 3. Execute staged waves with content-hash caching & cascade invalidation (--resume)
+python3 scripts/run_brand_image_dag.py \
+  --repo /path/to/project \
+  --dag-file resources/brand/brand-pages-ref-dag.yaml \
+  --output-dir resources/brand/ref_pages \
+  --stage w1_master_dna \
+  --resume \
+  --execute
 ```
 
-The first command is a free dry-run. The second makes billed calls after approval.
-The adapter discovers a sibling or globally installed `generate-image`, defaults to
-`mox`, and lets that backend resolve the global `MOX_API_KEY`. Override discovery
-with `GENERATE_IMAGE_SKILL=/path/to/generate-image`; never pass the key on the
-command line.
+The adapter automatically discovers a sibling or globally installed `generate-image` (`~/.gemini/skills/generate-image`, `~/.agents/skills/generate-image`, `~/.codex/skills/generate-image`, `~/.claude/skills/generate-image`), defaults to `mox` (`gpt-image-2.6-sunburst` / `gpt-image-2.6-flare`), and forwards all v3 DAG flags (`--stage`, `--resume`, `--only`, `--only-roots`, `--until`, `--var`, `--model`, `--max-cost`, `--no-gallery`). Override discovery with `GENERATE_IMAGE_SKILL=/path/to/generate-image`; never pass API keys on the command line.
+
+For full Brand Books, VI Manuals, and multi-page visual systems, read `references/page-ref-dag-and-reconstruction.md` and run the **5-Wave Image 2.6 Page-First Multi-Hop Ref-DAG (`w0_anchors → w1_master_dna → w2_core_constitution → w3_expression_digital → w4_physical_spatial`)** followed by **Vision-Read Structured Reconstruction** — never hand-code multi-page book layouts blindly in HTML/CSS without generated reference spreads.
 
 ## Recommended DAG
 

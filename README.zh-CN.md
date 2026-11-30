@@ -82,24 +82,22 @@ git clone https://github.com/Nebutra/generate-brand-vi.git ~/.codex/skills/gener
 
 接口元数据在 [`agents/openai.yaml`](agents/openai.yaml)。
 
-### 内置生图后端
+### 通用 `generate-image` 生图后端（清晰职责解耦）
 
-DAG 的栅格阶段通过内置适配器调用开源
-[**generate-image**](https://github.com/TsekaLuk/generate-image) 后端。适配器会自动发现
-同级或全局安装，默认使用 `mox`，并由后端读取全局 `MOX_API_KEY`。
+两套技能保持严格的职责解耦：
+- **`generate-image`** 只做 **通用规模化生图与 v3 DAG 调度引擎**（`--dag-file`、多父节点 `refs:`、`--stage` 分波执行、`--resume` 内容哈希缓存与级联失效、`grid:` 切片、本地零成本 `kind: render`、`trace_svg`、`kind: stitch` 与检视画廊）。
+- **`generate-brand-vi`** 专注 **品牌策略、90+ 自主标志打磨、全书内容设计、平面排版提示词工程、多层交叉 Brand Ref-DAG 关系编排、以及多模态 `read` 结构化重建**，通过 `scripts/run_brand_image_dag.py` 直接调用 `generate-image`（默认 `mox` / `gpt-image-2.6-sunburst`，自动复用全局 `MOX_API_KEY`）。
 
 ```bash
 git clone https://github.com/TsekaLuk/generate-image.git ~/.claude/skills/generate-image
 cd ~/.claude/skills/generate-image && uv sync
 ```
 
-这只是一次性的后端安装；已有的 `MOX_API_KEY` 等全局配置会自动复用。
-
-先免费预览调用数和费用，批准后再执行真实调用：
+先免费预览调用数与费用，再按波次带 `--resume` 执行：
 
 ```bash
-python3 scripts/run_brand_image_dag.py --repo .
-python3 scripts/run_brand_image_dag.py --repo . --execute
+python3 scripts/run_brand_image_dag.py --repo . --dag-file resources/brand/brand-pages-ref-dag.yaml
+python3 scripts/run_brand_image_dag.py --repo . --dag-file resources/brand/brand-pages-ref-dag.yaml --stage w1_master_dna --resume --execute
 ```
 
 ## 60 秒上手
@@ -142,17 +140,12 @@ skill 会生成明确的外部专业交接说明，而不会冒充已经获得�
 
 ```mermaid
 graph TD
-    A[策略证据 + 形式操作] --> B[brand-image-spec.json]
-    B --> C1[3+ 个独立 symbol 方向]
-    B --> C2[3+ 个独立 wordmark 方向]
-    C1 & C2 --> D[碰撞检查 + 人工批准]
-    D --> E1[批准 symbol]
-    D --> E2[批准 wordmark]
-    E1 & E2 --> F[批准后编译器]
-    F --> G[clean master + lockup]
-    G --> H1[skin 与应用物料]
-    G --> H2[SVG/图标/字体/模板]
-    H1 & H2 --> I[manifest + 产品消费 + QA]
+    A[策略证据 + 五轴行业气质校准] --> B[90+ 候选池自主打磨标志与字标]
+    B --> C[标准 SVG 母版 + 目标画幅 Wave-0 不透明锚点]
+    C --> D[Image 2.6 页面优先多层 Ref-DAG<br/>Wave 1 母版基因页 -> Waves 2-4 全书跨页]
+    D --> E[多模态 read 逐页解析高审美参考页]
+    E --> F[结构化重建<br/>矢量级 PDF 手册 + Web Brand Hub + DTCG Tokens + 图标集]
+    F --> G[Manifest 对账 + 仓库集成 + 还原度视觉验收]
 ```
 
 一致性是结构性的：探索先分支再收敛，下游只引用人工批准母版；编译报告冻结
@@ -166,6 +159,9 @@ references/
   workflow.md                # 决策关卡，"水形"解读法
   asset-taxonomy.md          # 产品消费的所有槽位及尺寸
   generation-dag.md          # 分支/关卡/anchor/选择性重跑模式
+  page-ref-dag-and-reconstruction.md # Image 2.6 页面优先 Ref-DAG -> Read 结构化重建
+  aesthetic-art-direction.md # 反跷跷板五轴行业气质校准与版式艺术指导
+  logo-craft-and-aesthetics.md # 标志四大原型与 90+ 自主艺术总监循环
   prompt-patterns.md         # prompt 架构 + 反 slop 约束
   validation.md              # QA、集成、遗留清理检查
   production-contract.md     # 逐项完成与 gate 语义

@@ -273,8 +273,89 @@ def main() -> int:
         )
         assert "acceptedControls missing" in lower_failure.stderr
 
+        # Verify multi-wave Image 2.6 Page-First Ref-DAG compilation (--stage pages)
+        pages_spec = {
+            "schemaVersion": 1,
+            "brand": "SmokeBrand",
+            "philosophy": "Deterministic modular clarity",
+            "invariants": ["exact 45-degree dual-ring XOR cutout"],
+            "negativeConstraints": ["no Songti or serif"],
+            "referencePages": [
+                {
+                    "id": "p01-cover",
+                    "title": "Cover Spread",
+                    "stage": "w1_master_dna",
+                    "thesis": "Split-polarity cover",
+                    "layout": "42/58 dark-light split",
+                    "references": ["symbol", "wordmark", "palette"],
+                },
+                {
+                    "id": "p02-index-grid",
+                    "title": "Master Editorial Grid",
+                    "stage": "w1_master_dna",
+                    "thesis": "12-column Swiss index",
+                    "layout": "dark axiom left, white index right",
+                    "references": ["@p01-cover", "symbol", "palette"],
+                },
+                {
+                    "id": "p06-blueprint",
+                    "title": "Symbol Blueprint",
+                    "stage": "w2_core_constitution",
+                    "thesis": "2x clearspace and scale ladder",
+                    "layout": "dark symbol left, blueprint right",
+                    "references": [
+                        {"ref": "symbol", "role": "locks exact ring geometry"},
+                        {"ref": "@p02-index-grid", "role": "locks Swiss margin and folio"},
+                    ],
+                },
+            ],
+        }
+        pages_spec_path = root / "pages-spec.json"
+        pages_spec_path.write_text(json.dumps(pages_spec), encoding="utf-8")
+        pages_dag_path = root / "brand-pages-ref-dag.yaml"
+        run(
+            "scripts/compile_brand_image_dag.py",
+            "--spec",
+            str(pages_spec_path),
+            "--stage",
+            "pages",
+            "--approved-symbol",
+            "approved/w0_symbol_3x2.png",
+            "--approved-wordmark",
+            "approved/w0_wordmark_3x2.png",
+            "--palette-anchor",
+            "approved/w0_palette_3x2.png",
+            "--output",
+            str(pages_dag_path),
+        )
+        pages_report = json.loads(
+            pages_dag_path.with_suffix(".report.json").read_text(encoding="utf-8")
+        )
+        assert pages_report["stage"] == "pages"
+        assert pages_report["taskCount"] == 3
+        assert pages_report["tasks"][1]["refs"][0] == "@p01-cover"
+        assert pages_report["tasks"][2]["refs"] == [
+            "approved/w0_symbol_3x2.png",
+            "@p02-index-grid",
+        ]
+        pages_yaml_text = pages_dag_path.read_text(encoding="utf-8")
+        assert 'model: "gpt-image-2.6-sunburst"' in pages_yaml_text
+        assert "NOT a 3D book on a desk" in pages_yaml_text
+
+        # Verify native v3 DAG draft-placeholder guard in run_brand_image_dag.py
+        native_draft_dag = root / "native-draft.yaml"
+        native_draft_dag.write_text("tasks:\n  - id: a\n    prompt: TBD\n", encoding="utf-8")
+        native_guard = run(
+            "scripts/run_brand_image_dag.py",
+            "--dag-file",
+            str(native_draft_dag),
+            "--execute",
+            expect=1,
+        )
+        assert "TBD" in native_guard.stderr
+
     print(
-        "skill checks passed: scope, routing, gates, manifest, DAG, and glyph compiler"
+        "skill checks passed: scope, routing, gates, manifest, page-ref-DAG, and glyph compiler"
     )
     return 0
 

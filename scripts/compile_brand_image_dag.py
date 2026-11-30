@@ -11,7 +11,8 @@ from pathlib import Path
 from typing import Any
 
 
-PROMPT_VERSION = "brand-vi-prompt-v1"
+PROMPT_VERSION = "brand-vi-prompt-v2"
+DEFAULT_MODEL = "gpt-image-2.6-sunburst"
 DEFAULT_NEGATIVES = [
     "no logo board or contact sheet",
     "no secondary candidate",
@@ -20,6 +21,15 @@ DEFAULT_NEGATIVES = [
     "no mockup unless the task explicitly requests one",
     "no decorative glow, glass, bevel, extrusion, or unrelated texture",
     "no literal category pictogram or familiar trademark imitation",
+]
+SPREAD_NEGATIVES = [
+    "no 3D open book mockup resting on a desk",
+    "no curved pages, gutter shadow, or perspective tilt",
+    "no boxed SaaS pricing cards",
+    "no dense unreadable micro-text walls",
+    "no decorative neon glow or glassmorphism",
+    "no rejected candidates or internal pipeline debug labels",
+    "no watermark",
 ]
 
 
@@ -68,6 +78,8 @@ def task_record(
     prompt: str,
     refs: list[str] | None = None,
     asset_class: str | None = None,
+    stage: str | None = None,
+    model: str | None = None,
 ) -> dict[str, Any]:
     record: dict[str, Any] = {
         "id": task_id,
@@ -75,6 +87,10 @@ def task_record(
         "ratio": ratio,
         "prompt": prompt,
     }
+    if stage:
+        record["stage"] = stage
+    if model:
+        record["model"] = model
     if refs:
         record["refs"] = refs
     if asset_class:
@@ -392,13 +408,140 @@ def compile_production(
     return tasks
 
 
+def compile_pages(
+    spec: dict[str, Any],
+    approved_symbol: str | None,
+    approved_wordmark: str | None,
+    palette_anchor: str | None = None,
+) -> list[dict[str, Any]]:
+    """Compile a multi-wave Image 2.6 Page-First Ref-DAG from spec['referencePages']."""
+    if not approved_symbol and not approved_wordmark:
+        raise ValueError(
+            "pages stage requires --approved-symbol and/or --approved-wordmark "
+            "(pre-rendered on target-ratio opaque canvases, e.g. 1500x1000 3:2)"
+        )
+    pages = spec.get("referencePages", [])
+    if not pages:
+        raise ValueError("pages stage requires a non-empty referencePages list in spec")
+
+    brand = spec["brand"]
+    philosophy = spec.get("philosophy", "")
+    invariants = spec.get("invariants", [])
+    negatives = [*spec.get("negativeConstraints", []), *SPREAD_NEGATIVES]
+
+    root_refs: dict[str, tuple[str, str]] = {}
+    if approved_symbol:
+        root_refs["symbol"] = (
+            approved_symbol,
+            "controls exact canonical symbol geometry and counterform cutouts only",
+        )
+    if approved_wordmark:
+        root_refs["wordmark"] = (
+            approved_wordmark,
+            "controls exact bespoke wordmark letterforms and lockup spacing only",
+        )
+    if palette_anchor:
+        root_refs["palette"] = (
+            palette_anchor,
+            "controls exact tonal palette proportions and singular signal accent only",
+        )
+
+    known_page_ids: dict[str, str] = {}
+    tasks: list[dict[str, Any]] = []
+    default_ratio = spec.get("spreadRatio", "3:2")
+
+    for page in pages:
+        raw_id = slug(str(page["id"]))
+        task_id = raw_id if raw_id.startswith("p") else f"page-{raw_id}"
+        if task_id in known_page_ids.values() or raw_id in known_page_ids:
+            raise ValueError(f"duplicate referencePages id: {page['id']!r}")
+
+        wave = str(page.get("stage") or page.get("wave") or "w2_core_constitution")
+        ratio = str(page.get("ratio") or default_ratio)
+        model = str(page.get("model") or DEFAULT_MODEL)
+        requested_refs = page.get(
+            "references",
+            [key for key in ("symbol", "wordmark", "palette") if key in root_refs],
+        )
+        if not requested_refs:
+            raise ValueError(f"reference page {page['id']!r} requires at least one reference")
+
+        refs: list[str] = []
+        reference_roles: list[str] = []
+        for idx, ref_entry in enumerate(requested_refs, start=1):
+            if isinstance(ref_entry, dict):
+                ref_key = str(ref_entry["ref"])
+                custom_role = ref_entry.get("role")
+            else:
+                ref_key = str(ref_entry)
+                custom_role = None
+
+            if ref_key in root_refs:
+                path_or_id, default_role = root_refs[ref_key]
+                refs.append(path_or_id)
+                reference_roles.append(
+                    f"Reference {idx} ({ref_key}) {custom_role or default_role}."
+                )
+            else:
+                clean_key = slug(ref_key.lstrip("@"))
+                upstream_task_id = known_page_ids.get(clean_key)
+                if not upstream_task_id:
+                    raise ValueError(
+                        f"page {page['id']!r} references unknown or forward page {ref_key!r}; "
+                        "order referencePages topologically across waves"
+                    )
+                refs.append(f"@{upstream_task_id}")
+                role_desc = (
+                    custom_role
+                    or f"inherits editorial margin grid, folio rhythm, or world continuity from {upstream_task_id} without copying its text"
+                )
+                reference_roles.append(f"Reference {idx} (@{upstream_task_id}) {role_desc}.")
+
+        flat_canvas_scene = (
+            f"Flat 2D edge-to-edge horizontal brand identity manual double-page spread ({ratio}), "
+            "pure 2D graphic design layout filling 100% of the frame across left and right pages "
+            "with a subtle 1px spine hairline at 50%; NOT a 3D book on a desk. "
+            f"Layout & visual rhythm: {page['layout']}"
+        )
+        prompt = prompt_contract(
+            task=f"Design flat-2D Brand VI Manual reference spread '{page['title']}' for {brand}.",
+            strategy=f"Brand philosophy: {philosophy}. Spread thesis: {page['thesis']}.",
+            invariants=[
+                *invariants,
+                "45–55% active architectural negative space, monumental display-to-caption scale contrast",
+            ],
+            reference_roles=reference_roles,
+            mechanism=page.get("mechanism", page["thesis"]),
+            scene=flat_canvas_scene,
+            negatives=negatives,
+        )
+        tasks.append(
+            task_record(
+                task_id=task_id,
+                ratio=ratio,
+                prompt=prompt,
+                refs=refs,
+                asset_class=page.get("assetClass", "reference-spread"),
+                stage=wave,
+                model=model,
+            )
+        )
+        known_page_ids[raw_id] = task_id
+        known_page_ids[task_id] = task_id
+
+    return tasks
+
+
 def yaml_quote(value: str) -> str:
     return json.dumps(value, ensure_ascii=False)
 
 
-def dump_yaml(tasks: list[dict[str, Any]]) -> str:
+def dump_yaml(tasks: list[dict[str, Any]], stage: str = "exploration") -> str:
     output = [
-        "# Compiled by compile_brand_image_dag.py. Do not hand-edit sibling prompts.",
+        "# Compiled by compile_brand_image_dag.py for the generate-image v3 DAG engine.",
+        "defaults:",
+        f"  model: {yaml_quote(DEFAULT_MODEL)}",
+        '  background: "opaque"',
         "tasks:",
     ]
     for task in tasks:
@@ -409,6 +552,10 @@ def dump_yaml(tasks: list[dict[str, Any]]) -> str:
                 f"    ratio: {yaml_quote(task['ratio'])}",
             ]
         )
+        if task.get("stage"):
+            output.append(f"    stage: {yaml_quote(task['stage'])}")
+        if task.get("model"):
+            output.append(f"    model: {yaml_quote(task['model'])}")
         if task.get("refs"):
             output.append("    refs:")
             output.extend(f"      - {yaml_quote(ref)}" for ref in task["refs"])
@@ -435,6 +582,7 @@ def compilation_report(
         "tasks": [
             {
                 "id": task["id"],
+                "stage": task.get("stage"),
                 "assetClass": task.get("assetClass"),
                 "ratio": task["ratio"],
                 "refs": task.get("refs", []),
@@ -451,25 +599,36 @@ def compilation_report(
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--spec", required=True, type=Path)
-    parser.add_argument("--stage", choices=("exploration", "production"), required=True)
+    parser.add_argument(
+        "--stage",
+        choices=("exploration", "production", "pages"),
+        required=True,
+    )
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--report", type=Path)
     parser.add_argument("--approved-symbol")
     parser.add_argument("--approved-wordmark")
+    parser.add_argument("--palette-anchor")
     parser.add_argument("--allow-placeholders", action="store_true")
     args = parser.parse_args()
 
     spec = json.loads(args.spec.read_text(encoding="utf-8"))
     validate_spec(spec, args.allow_placeholders)
-    tasks = (
-        compile_exploration(spec)
-        if args.stage == "exploration"
-        else compile_production(spec, args.approved_symbol, args.approved_wordmark)
-    )
+    if args.stage == "exploration":
+        tasks = compile_exploration(spec)
+    elif args.stage == "production":
+        tasks = compile_production(spec, args.approved_symbol, args.approved_wordmark)
+    else:
+        tasks = compile_pages(
+            spec,
+            args.approved_symbol,
+            args.approved_wordmark,
+            args.palette_anchor,
+        )
     if not tasks:
         raise SystemExit(f"{args.stage} compilation produced no tasks")
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    dag_text = dump_yaml(tasks)
+    dag_text = dump_yaml(tasks, args.stage)
     args.output.write_text(dag_text, encoding="utf-8")
     report_path = args.report or args.output.with_suffix(".report.json")
     report_path.write_text(

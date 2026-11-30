@@ -98,6 +98,18 @@ Mood: <culture/product tone>. Keep low visual noise behind UI.
 No generated text, no extra logos, no watermark.
 ```
 
+## Flat-2D Brand Manual Spread Prompt (`gpt-image-2.6` Page-First Ref-DAG)
+
+Use when generating reference pages/spreads for a Brand VI Manual (`references/page-ref-dag-and-reconstruction.md`). Always pre-pad Wave-0 canonical anchors to the exact spread aspect ratio (`1500×1000` opaque `#FFFFFF` for `3:2`) so `--ref` preserves landscape framing:
+
+```text
+Flat 2D edge-to-edge horizontal brand identity manual double-page spread filling 100% of the frame (pure 2D editorial graphic design layout across a left page and right page with a subtle 1px vertical spine hairline at 50%; NOT a 3D mockup of an open book on a desk, NO curved pages, NO gutter shadow, NO outer table background).
+Reference 1 locks exact canonical symbol geometry and counterforms; Reference 2 locks exact bespoke wordmark letterforms; Reference 3 locks interior Swiss editorial margin proportions, 1px hairline weight, and bottom folio rhythm (do not copy its text); Reference 4 locks <material/Kelvin daylight or color ratio>.
+Spread thesis: <one clear chapter/module proposition — e.g., Split-Polarity Verbal Architecture / Symbol Blueprint / Chromatic Proportions / Product UI + Tokens / Hardware CMF>.
+Typography & hierarchy: monumental scale contrast with exact quoted display strings "<Title>" and "<Metric>", 45–55% active architectural negative space, concise 2–3 line caption zone, calibrated to <brand's 5-axis Subject-Native Register>.
+No 3D book on table, no page curl, no opposite-category typography or props, no boxed SaaS cards, no dense unreadable micro-text walls, no purple-blue neon glow, no watermarks.
+```
+
 ## Standing Negative Constraints (append to every generation prompt)
 
 Ban the AI-slop and cheap-CGI mockup signatures explicitly; models default to them:

@@ -85,25 +85,22 @@ git clone https://github.com/Nebutra/generate-brand-vi.git ~/.codex/skills/gener
 
 The interface metadata lives in [`agents/openai.yaml`](agents/openai.yaml).
 
-### Built-in image-generation backend
+### General-purpose `generate-image` backend (clean boundary)
 
-Raster stages use the open-source [**generate-image**](https://github.com/TsekaLuk/generate-image)
-backend through a bundled adapter. The adapter discovers a sibling/global install,
-uses `mox` by default, and lets the backend read global `MOX_API_KEY` configuration.
+`generate-brand-vi` keeps responsibilities cleanly separated:
+- **`generate-image`** handles **general-purpose scalable image generation and v3 DAG orchestration** (`--dag-file`, multi-parent `refs:`, `--stage`, `--resume` content-hash invalidation, `grid:` auto-slicing, local `kind: render` anchors, `trace_svg`, `kind: stitch`, contact sheets & galleries).
+- **`generate-brand-vi`** owns **Brand Strategy, Autonomous 90+ Mark Craft, Book Content Design, Editorial Spread Prompt Engineering, Multi-Hop Brand Ref-DAG Topology, and Vision-Read Structured Reconstruction**, delegating DAG execution via `scripts/run_brand_image_dag.py` (`mox` / `gpt-image-2.6-sunburst` by default, reusing global `MOX_API_KEY`).
 
 ```bash
 git clone https://github.com/TsekaLuk/generate-image.git ~/.claude/skills/generate-image
 cd ~/.claude/skills/generate-image && uv sync
 ```
 
-This is a one-time backend installation only. Existing global provider
-configuration such as `MOX_API_KEY` is reused automatically.
-
-Preview cost without making a billed call, then execute after approval:
+Preview cost without making a billed call, then execute staged waves with `--resume`:
 
 ```bash
-python3 scripts/run_brand_image_dag.py --repo .
-python3 scripts/run_brand_image_dag.py --repo . --execute
+python3 scripts/run_brand_image_dag.py --repo . --dag-file resources/brand/brand-pages-ref-dag.yaml
+python3 scripts/run_brand_image_dag.py --repo . --dag-file resources/brand/brand-pages-ref-dag.yaml --stage w1_master_dna --resume --execute
 ```
 
 ## 60-second start
@@ -148,17 +145,12 @@ external-handoff brief instead of claiming professional approval.
 
 ```mermaid
 graph TD
-    A[Strategy evidence + operations] --> B[brand-image-spec.json]
-    B --> C1[3+ isolated symbol directions]
-    B --> C2[3+ isolated wordmark directions]
-    C1 & C2 --> D[Collision review + human approval]
-    D --> E1[Approved symbol]
-    D --> E2[Approved wordmark]
-    E1 & E2 --> F[Post-approval compiler]
-    F --> G[Clean masters + lockups]
-    G --> H1[Skins and applications]
-    G --> H2[SVG/icons/fonts/templates]
-    H1 & H2 --> I[Manifest + product consumption + QA]
+    A[Strategy evidence + 5-axis register] --> B[Autonomous 90+ Pool mark & wordmark]
+    B --> C[Canonical SVG + target-ratio Wave-0 anchors]
+    C --> D[Image 2.6 Page-First Multi-Hop Ref-DAG<br/>Wave 1 Master DNA -> Waves 2-4 Spreads]
+    D --> E[Multimodal read of approved reference spreads]
+    E --> F[Structured Reconstruction<br/>Vector PDF Manual + Web Hub + DTCG Tokens + Icons]
+    F --> G[Manifest + product consumption + visual parity QA]
 ```
 
 Consistency is structural: exploration branches before convergence, then every
@@ -173,6 +165,9 @@ references/
   workflow.md                # decision gates, "water-shape" interpretation
   asset-taxonomy.md          # every slot a product consumes, with sizes
   generation-dag.md          # branch/gate/anchor/selective-rerun DAG patterns
+  page-ref-dag-and-reconstruction.md # Image 2.6 Page-First Ref-DAG -> Read & Reconstruct
+  aesthetic-art-direction.md # anti-seesaw 5-axis register & editorial art direction
+  logo-craft-and-aesthetics.md # anti-tangram mark archetypes & autonomous 90+ ECD loop
   prompt-patterns.md         # prompt architecture + anti-slop constraints
   validation.md              # QA, integration, legacy-cleanup checks
   production-contract.md     # item-level completion and gate semantics

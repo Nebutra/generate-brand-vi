@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run a brand image DAG through an installed generate-image skill."""
+"""Run a Brand VI DAG by delegating to an installed generate-image skill."""
 
 from __future__ import annotations
 
@@ -21,8 +21,9 @@ def candidate_backends() -> list[Path]:
     candidates.extend(
         [
             here.parent / "generate-image",
-            Path.home() / ".codex/skills/generate-image",
+            Path.home() / ".gemini/skills/generate-image",
             Path.home() / ".agents/skills/generate-image",
+            Path.home() / ".codex/skills/generate-image",
             Path.home() / ".claude/skills/generate-image",
         ]
     )
@@ -42,6 +43,30 @@ def resolve_backend() -> Path:
     )
 
 
+def verify_dag_ready_for_execution(dag: Path, report: Path) -> None:
+    dag_bytes = dag.read_bytes()
+    dag_text = dag_bytes.decode("utf-8", errors="replace")
+    if report.is_file():
+        report_data = json.loads(report.read_text(encoding="utf-8"))
+        actual_hash = hashlib.sha256(dag_bytes).hexdigest()
+        if report_data.get("dagSha256") != actual_hash:
+            raise SystemExit(
+                "DAG differs from its compilation report; recompile before execution"
+            )
+        if report_data.get("draft") is True:
+            raise SystemExit(
+                "compiled DAG still contains draft placeholders; resolve the spec and recompile"
+            )
+        return
+
+    # Native generate-image v3 YAML DAGs (vars / defaults / blocks / spec / multi-stage pages):
+    # guard against unresolved TBD draft placeholders even without a sidecar report.
+    if "TBD" in dag_text:
+        raise SystemExit(
+            "DAG still contains draft placeholders (TBD); resolve placeholders before execution"
+        )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -59,11 +84,54 @@ def main() -> int:
     )
     parser.add_argument(
         "--report-file",
-        help="Compilation report path; defaults beside the DAG",
+        help="Optional compilation report path; defaults beside the DAG when present",
     )
     parser.add_argument("--provider", default="mox", help="generate-image provider")
+    parser.add_argument(
+        "--model",
+        help="Optional generate-image model override (e.g. gpt-image-2.6-sunburst)",
+    )
     parser.add_argument("--concurrency", type=int, default=4)
     parser.add_argument("--on-failure", choices=("skip", "fail-fast"), default="skip")
+    parser.add_argument(
+        "--stage",
+        help="Execute only the named DAG stage (plus transitive upstream dependencies)",
+    )
+    parser.add_argument(
+        "--only",
+        help="Comma-separated task IDs to execute (plus transitive upstream dependencies)",
+    )
+    parser.add_argument(
+        "--only-roots",
+        action="store_true",
+        help="Execute only root anchor tasks with zero upstream dependencies",
+    )
+    parser.add_argument(
+        "--until",
+        help="Execute only the subgraph required to reach the target task ID",
+    )
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="Enable generate-image content-hash caching and descendant invalidation",
+    )
+    parser.add_argument(
+        "--var",
+        action="append",
+        default=[],
+        metavar="KEY=VALUE",
+        help="Override a v3 DAG variable (repeatable)",
+    )
+    parser.add_argument(
+        "--max-cost",
+        type=float,
+        help="Hard upfront CNY budget ceiling forwarded to generate-image",
+    )
+    parser.add_argument(
+        "--no-gallery",
+        action="store_true",
+        help="Skip auto-building contact_sheet.png and gallery.html",
+    )
     parser.add_argument(
         "--execute",
         action="store_true",
@@ -91,18 +159,7 @@ def main() -> int:
     )
     report = report if report.is_absolute() else repo / report
     if args.execute:
-        if not report.is_file():
-            raise SystemExit(f"compiled DAG report required for execution: {report}")
-        report_data = json.loads(report.read_text(encoding="utf-8"))
-        actual_hash = hashlib.sha256(dag.read_bytes()).hexdigest()
-        if report_data.get("dagSha256") != actual_hash:
-            raise SystemExit(
-                "DAG differs from its compilation report; recompile before execution"
-            )
-        if report_data.get("draft") is True:
-            raise SystemExit(
-                "compiled DAG still contains draft placeholders; resolve the spec and recompile"
-            )
+        verify_dag_ready_for_execution(dag, report)
     output.mkdir(parents=True, exist_ok=True)
 
     backend = resolve_backend()
@@ -124,6 +181,24 @@ def main() -> int:
         "--on-failure",
         args.on_failure,
     ]
+    if args.model:
+        command.extend(["--model", args.model])
+    if args.stage:
+        command.extend(["--stage", args.stage])
+    if args.only:
+        command.extend(["--only", args.only])
+    if args.only_roots:
+        command.append("--only-roots")
+    if args.until:
+        command.extend(["--until", args.until])
+    if args.resume:
+        command.append("--resume")
+    for var_pair in args.var:
+        command.extend(["--var", var_pair])
+    if args.max_cost is not None:
+        command.extend(["--max-cost", str(args.max_cost)])
+    if args.no_gallery:
+        command.append("--no-gallery")
     if not args.execute:
         command.append("--dry-run")
     if args.json:

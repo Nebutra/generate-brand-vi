@@ -9,6 +9,9 @@ description: Create or migrate a modular brand/VI kit and production asset pipel
 
 Create brand systems that behave like water: take the shape of the project, product surface, culture, and philosophy before hardening into assets. Do not start with a logo prompt. Start with the target structure, existing repo conventions, product consumption paths, and the brand's meaning.
 
+**Clean Skill Boundary (`generate-brand-vi` → `generate-image`):**
+`generate-brand-vi` owns **brand strategy, autonomous 90+ mark craft, 5-layer VI scope, book/page content architecture, brand editorial prompt engineering, multi-hop Brand Ref-DAG design, vision-read structured reconstruction, and repo integration**. It delegates **general-purpose scalable image generation and DAG execution** (`--dag-file` v3, multi-parent `refs:`, `--stage`, `--resume` content-hash invalidation, `grid:` slicing, `kind: render`, `trace_svg`, `kind: stitch`, contact sheets & galleries) directly to the companion `generate-image` skill — never duplicating provider/DAG engine logic.
+
 ## Workflow
 
 1. **Read the existing system first.**
@@ -42,26 +45,23 @@ Create brand systems that behave like water: take the shape of the project, prod
    - Lock the mark in **pure single-color monochrome** first (banning 2-color patchwork splits on weak shapes).
    - **Autonomous Executive Creative Director (ECD) Gate (No Human in the Loop by default):** Unless the user explicitly requests step-by-step co-review, do NOT stop after rough Round 1 boards to ask the user to pick or approve Step 2. Score every candidate privately on the 100-point rubric in `references/logo-craft-and-aesthetics.md`; **NEVER pick a 60-point logo out of 30-point drafts.** Hard-reject mediocre boards, pivot archetypes, and run refinement sprints until you have a genuine **90+ finalist pool**, select the strongest 90+ master, lock clean opaque masters + `.svg` vectors, and immediately drive the rest of the agency pipeline (anchors → touchpoints → monograph book → final visual PDF audit) autonomously to finished delivery.
 
-5. **Design the generation DAG deliberately.**
-   - Branch before convergence: strategy tensions -> operation studies -> three or more form families -> collision review -> one approved direction -> production-clean mark -> variants -> product outputs -> proof sheets.
-   - Put shared references early in the DAG when object/shape consistency matters. Do not rely on prompt adjectives alone.
-   - For a coherent variant family, let each formal child reference the approved canonical identity for shape and a non-deliverable family anchor for shared composition, material, or rendering language. Use this dual-reference pattern only when both kinds of consistency are required.
-   - Compile related prompts from one stable contract: invariant lock, explicit reference roles, one variation mechanism, scene constraints, and targeted negative constraints. Convert style labels into observable layout, color, process, surface, and boundary rules.
-   - Write `brand-image-spec.json`, then run `scripts/compile_brand_image_dag.py --stage exploration`. Generate one isolated symbol or one isolated wordmark per node; do not mix unsettled marks, alphabets, applications, or mockups on a board.
-   - Add project-specific pad images only through `explorationReferences` entries with explicit `path`, `role`, and prohibited contribution. References may teach composition, craft, or typography; they must not silently donate another brand's identity.
-   - Pass the internal ECD 90+ Gate (or explicit human review when requested by the user) before recompiling with `--stage production --approved-symbol ... --approved-wordmark ...`. Never place downstream production tasks behind an unverified or sub-90 candidate.
-   - If the user rejects hard shape guides, make prompts explicit enough to constrain form, composition, material, and banned readings.
-   - Use `references/generation-dag.md` and `references/prompt-patterns.md`.
+5. **Design and run the Multi-Hop Brand Ref-DAG via `generate-image` (Page-First `image 2.6` Workflow).**
+   - Read `references/page-ref-dag-and-reconstruction.md`, `references/generation-dag.md`, and `references/prompt-patterns.md` before building any production or book DAG.
+   - **NEVER blindly hand-code Brand Book / VI Manual page layouts in raw HTML/CSS from imagination** (which degrades into stiff dashboard boxes as page count grows). Instead, execute the **Two-Stage Page-First Ref-DAG → Vision-Read Structured Reconstruction** pipeline:
+     - **Stage A — Image 2.6 Page-First Multi-Hop Ref-DAG:** Focus exclusively on **(1) Content Design** (book-scale 20–30+ spread sequence across 5 alternating editorial tempos, one thesis per spread), **(2) Editorial Spread Prompt Design** (`gpt-image-2.6-sunburst` / `flare`, locking flat 2D edge-to-edge spreads with zero 3D book-on-desk mockups, explicit orthogonal `Reference 1..N` role binding, monumental scale contrast, and 45–55% whitespace), and **(3) Multi-Hop DAG `--ref` Topology**:
+       - *Wave 0 (`w0_anchors`, local `kind: render`, ¥0):* Pre-render approved canonical symbol, wordmark lockups, and palette bars onto **opaque solid-white canvases at the exact target spread aspect ratio** (e.g., `1500×1000` for `3:2`) so `--ref` endpoints never warp spread ratios into `1:1` squares or flatten RGBA alpha onto black.
+       - *Wave 1 (`w1_master_dna`):* Generate Cover, Master Editorial Grid & Index, and Architectural Material/Kelvin World spreads; visually audit via `read_file` before fanning out.
+       - *Waves 2–4 (`w2_core_constitution` → `w3_expression_digital` → `w4_physical_spatial`):* Advance wave-by-wave (`--stage ... --resume`) with 3–6 parent cross-references so typography, grid rules, auxiliary graphics, software UI, hardware CMF, print, summit collateral, and spatial architecture form one self-consistent design world.
+     - **Stage B — Vision-Read Structured Reconstruction:** After all `image 2.6` reference spreads pass visual QA, call `read_file` on each generated reference spread image to extract its solved composition, split ratios, hairline coordinates, typographic hierarchy, and photographic crops, then reconstruct into crisp, vector-accurate, selectable structured deliverables (`BRAND_BOOK.pdf`, `BRAND_HUB.html`, `.svg` masters, W3C DTCG `tokens.json`) and verify reconstructed PDF pages side-by-side against the reference spreads.
+   - For structured spec compilation (`brand-image-spec.json`), `scripts/compile_brand_image_dag.py` supports `--stage exploration`, `--stage production`, and `--stage pages`; `scripts/run_brand_image_dag.py` forwards all v3 flags (`--stage`, `--resume`, `--only`, `--var`, `--model`, `--max-cost`) directly to `generate-image`.
+   - Pass the internal ECD 90+ Gate (or explicit human review when requested by the user) before placing any downstream production or page-DAG tasks behind a mark master.
 
 6. **Generate, judge, and promote assets.**
-   - Use the bundled adapter `scripts/run_brand_image_dag.py` for raster DAGs. It automatically discovers the sibling `generate-image` skill, defaults to its `mox` provider, and reads `MOX_API_KEY` through that backend. Do not ask the user to restate the path or credential setup.
-   - Run the adapter without `--execute` first to show the prompt count and estimated billed cost. Use `--execute` only after the user approves the real generation.
-   - Set `GENERATE_IMAGE_SKILL` only when auto-discovery cannot locate the backend. Do not copy credentials or vendor a second generate-image implementation into this skill.
+   - Use `scripts/run_brand_image_dag.py` to invoke the sibling/installed `generate-image` skill (`mox` / `gpt-image-2.6-sunburst` by default, reusing global `MOX_API_KEY`). Run without `--execute` first for a free dry-run plan; pass `--execute` (and `--stage` / `--resume`) for billed waves, honoring budget gates when required.
+   - Set `GENERATE_IMAGE_SKILL` only when auto-discovery cannot locate the backend. Do not copy credentials or vendor a second `generate-image` implementation into this skill.
    - Promote only approved masters into an `approved/` or equivalent stable directory.
-   - Treat API success as `generated`, never as `accepted`. Review identity fidelity, family consistency, sibling differentiation, composition, and asset-class dimensions before promotion.
-   - Freeze accepted nodes. Rerun failed nodes or invalidated descendants instead of rebuilding unrelated successful branches; if an accepted parent changes visually, invalidate every descendant that consumes it.
-   - Use `scripts/update_brand_asset_state.py` to record generated/accepted/complete states and file hashes. When a canonical checksum changes, let it invalidate declared descendants before any rerun.
-   - Record formal outputs and non-deliverable dependencies in a brand asset manifest. Validate it with `scripts/validate_brand_asset_manifest.py` before reporting production completion.
+   - Treat API success as `generated`, never as `accepted`. Visually inspect every wave at full resolution (`read_file`), freeze accepted nodes via `--resume`, and surgically rerun visual outliers (`--only <id>`). If an accepted parent changes visually, content-hash invalidation and `scripts/update_brand_asset_state.py` invalidate its descendants automatically.
+   - Record formal outputs and non-deliverable dependencies (such as Wave-0 anchors and reference spread blueprints) in `brand-asset-manifest.json`, and validate with `scripts/validate_brand_asset_manifest.py` before reporting production completion.
    - Keep rejected explorations out of the product path; remove or quarantine them so future agents cannot accidentally consume them.
    - A rejected mark blocks only tasks declaring `mark-approved`. Continue strategy, verbal identity, typography, color, tokens, AI product patterns, accessibility, trust and governance work that does not depend on the mark.
 
@@ -100,8 +100,9 @@ Create brand systems that behave like water: take the shape of the project, prod
 - `references/production-routing.json`: producer, output, phase, and gate routing for every A/B/C module.
 - `references/production-contract.md`: definition of done and resumable gate semantics for full production requests.
 - `references/brand-asset-manifest.schema.json`: machine-readable asset/dependency/QA manifest contract.
-- `references/generation-dag.md`: DAG design and consistency patterns.
-- `references/prompt-patterns.md`: prompt architecture for professional visual generation.
+- `references/generation-dag.md`: DAG design, `generate-image` v3 delegation, and multi-hop consistency patterns.
+- `references/page-ref-dag-and-reconstruction.md`: Two-stage Image 2.6 Page-First Multi-Hop Ref-DAG (Content Design + Editorial Spread Prompt Design + Wave 0–4 Ref Topology) and Vision-Read Structured Reconstruction workflow.
+- `references/prompt-patterns.md`: prompt architecture for professional visual generation and flat-2D editorial spreads.
 - `references/logo-skin-system.md`: configurable mark-variant families, dependency roles, and asset-class boundaries.
 - `references/validation.md`: QA, integration, and legacy cleanup checks.
 - `references/consumer-integration.md`: canonical/derivative/evidence packaging, product consumption, fonts, licenses, Agent rules, and repo-side checks.
@@ -130,5 +131,7 @@ Create brand systems that behave like water: take the shape of the project, prod
 - Do not allow a single generated core-mark candidate to become the parent of downstream assets before passing the internal ECD 90+ pool review (or explicit user approval when co-reviewing).
 - Do not report exploration images as a delivered Brand VI. A production request ends only with item-level `complete`, `blocked`, `not-applicable`, or `external-handoff` status.
 - Do not count family anchors, reference boards, rejected candidates, or QA evidence as deliverables.
+- Do not blindly hand-code multi-page Brand Books or VI Manuals in raw HTML/CSS from scratch without visual reference spreads; always generate coherent flat-2D editorial reference pages first via `gpt-image-2.6` Multi-Hop Ref-DAG (`references/page-ref-dag-and-reconstruction.md`), then `read` each reference page image to perform structured reconstruction.
+- Do not feed `1:1` or transparent RGBA images as `--ref` into landscape spread generation nodes; pre-render opaque target-aspect-ratio Wave-0 anchors (`kind: render`, e.g., `1500×1000` for `3:2`) so downstream `--ref` spreads preserve exact framing and dark-stroke integrity.
 - Do not make a style name carry the prompt; require observable visual rules that distinguish sibling directions.
 - Do not use a material board, logo board, or multi-asset composition as the parent of unsettled symbol or wordmark geometry.

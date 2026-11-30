@@ -58,7 +58,7 @@ Maintain an **impenetrable firewall** between internal evaluation criteria / eng
    - **Typographic Breather Spread (65%+ empty space):** One bold brand statement, oversized chapter numeral, or single monumental graphic element.
    - **Airy Specification Spread:** Clean single-rule blueprint (generous isolated swatch blocks, large geometric specimen, visual Do/Don't pairs) with zero visual clutter.
    - **Asymmetric Editorial Spread:** One large bleed photograph paired cleanly with calm, restrained prose (never wrapped in nested grey cards/borders).
-5. **NEVER Double-Nest Rendered Screenshots Inside Book Pages:** Putting a 1600×1000 UI/deck screenshot (that already has its own header, footer, and borders) inside another bordered book page shrinks text into unreadable 5px ants and screams "PowerPoint deck." Lay out every digital/editorial spread **natively at full spread scale** (1 crisp specimen per spread) or frame it cleanly inside realistic physical/device context with generous crop.
+5. **NEVER Double-Nest Rendered Screenshots OR Blindly Hand-Code Book Layouts From Scratch:** Putting a 1600×1000 UI/deck screenshot inside another bordered book page shrinks text into unreadable 5px ants, and coding 25–35 HTML/CSS pages blindly from an LLM's imagination produces stiff programmer-dashboard boxes. Always follow `references/page-ref-dag-and-reconstruction.md`: first generate flat-2D Brand Manual reference spreads via **`gpt-image-2.6` Multi-Hop Ref-DAG** (leveraging Image 2.6's superior editorial composition), then `read` each reference spread image to perform **structured vector/typographic reconstruction**.
 
 ---
 
