@@ -10,7 +10,6 @@ from pathlib import Path
 
 from fontTools.ttLib import TTFont
 
-
 CHARACTERS = string.ascii_uppercase + string.ascii_lowercase
 
 
@@ -19,7 +18,7 @@ def validate_font(path: Path) -> list[str]:
     try:
         font = TTFont(path)
         cmap = font.getBestCmap() or {}
-    except Exception as error:
+    except Exception as error:  # noqa: BLE001
         return [f"{path}: cannot open font: {error}"]
     missing = [
         character for character in f" {CHARACTERS}" if ord(character) not in cmap

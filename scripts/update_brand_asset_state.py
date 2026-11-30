@@ -12,7 +12,6 @@ import struct
 from pathlib import Path
 from typing import Any
 
-
 STATUSES = {
     "planned",
     "generated",

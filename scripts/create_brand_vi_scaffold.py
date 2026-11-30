@@ -9,7 +9,6 @@ from pathlib import Path
 
 from compile_brand_image_dag import compilation_report, compile_exploration, dump_yaml
 
-
 CATALOG_PATH = (
     Path(__file__).resolve().parent.parent / "references" / "vi-deliverables.json"
 )
@@ -54,7 +53,7 @@ def load_scope(path: str | None, known_items: set[str]) -> dict[str, str]:
     data = json.loads(scope_path.read_text(encoding="utf-8"))
     decisions = data.get("items") if isinstance(data, dict) else None
     if not isinstance(decisions, dict):
-        raise ValueError("scope file must contain an object named 'items'")
+        raise ValueError("scope file must contain an object named 'items'")  # noqa: TRY004
     unknown = sorted(set(decisions) - known_items)
     invalid = sorted(
         f"{item_id}={requirement}"

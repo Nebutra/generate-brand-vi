@@ -13,7 +13,6 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.svgLib.path import parse_path
 from fontTools.ttLib import TTFont
 
-
 ASCENDERS = set("bdfhiklt")
 DESCENDERS = set("gpqy")
 ASCENDING_DESCENDERS = {"j"}

@@ -10,7 +10,6 @@ import re
 from pathlib import Path
 from typing import Any
 
-
 PROMPT_VERSION = "brand-vi-prompt-v2"
 DEFAULT_MODEL = "gpt-image-2.6-sunburst"
 DEFAULT_NEGATIVES = [
@@ -111,7 +110,7 @@ def exploration_references(
     roles = []
     for index, entry in enumerate(entries, start=1):
         if not isinstance(entry, dict) or not isinstance(entry.get("path"), str):
-            raise ValueError(
+            raise ValueError(  # noqa: TRY004
                 f"{asset_kind} exploration references require path/role objects"
             )
         role = entry.get("role")

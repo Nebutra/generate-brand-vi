@@ -10,7 +10,6 @@ import string
 from pathlib import Path
 from typing import Any
 
-
 CONTROLS = "anoesg"
 NEGATIVES = (
     "No word, second glyph, alphabet board, caption, punctuation, logo symbol, "
