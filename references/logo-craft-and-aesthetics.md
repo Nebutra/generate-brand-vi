@@ -7,16 +7,23 @@
 
 ---
 
-## 1. The Five Deadly Sins of Amateur / AI Logos (HARD BAN)
+## 1. The Seven Deadly Sins of Amateur / AI Logos (HARD BAN)
 
-1. **The "2-Piece Tangram Cutout" Sin:** Slicing a square, circle, or hexagon into two plain geometric halves (`"quarter-circle + corner block"`, `"two offset parallelograms"`). Zero internal topology, zero eye movement, zero cognitive reward — parsed in 0.05s and forgotten in 0.1s.
-2. **The "2-Color Patchwork Split" Sin:** Coloring half A black and half B blue/red/terracotta on a simple geometric shape. That is the #1 tell of Looka/Fiverr template logos trying to disguise a weak silhouette. Truly iconic marks (*OpenAI*, *Chase*, *Woolmark*, *Apple*, *Nike*, *Chanel*, *Bank of China*, *Vercel*, *Anthropic*) stand as **one unified, single-color sculptural entity** first; color lives across the system, rarely as a two-tone patchwork split on a minimal symbol.
-3. **The "Raw OS-Font Wordmark" & "15°-Slanted Esports Italic" Sin:**
-   - **NEVER** type a brand's canonical Chinese/Latin logotype (`A2`) in plain OS system fonts (`PingFang SC`, `Songti SC`, `Heiti`, `Inter`, `Helvetica`, `Georgia`) inside HTML or `<svg><text>`! That instantly betrays an amateur wireframe.
-   - **NEVER** default to cheap 15°-slanted automotive/sports/esports italics with red speed-underline bars for corporate, tech, cultural, or luxury brands.
-   - **Mandatory Standard:** Engineer **90°-upright bespoke sculptural CJK + Latin letterforms** (e.g., contemporary sculpted Hei-Song with razor chisel terminals, custom geometric ink-traps, or unified architectural ligatures) and vector-trace them into `<path>`-only Bézier `.svg` masters (`*-wordmark-horizontal.svg`, `*-wordmark-stacked.svg`).
-4. **The Forced `[Abstract Blob] + [Stacked Text]` Habit:** Reflexively slapping an unrelated abstract icon to the left of every brand name. Half the world's greatest modern tech, industrial, and cultural brands (*Anthropic*, *Stripe*, *Braun*, *Sony*, *Muji*, *Aesop*, *Prada*, *IBM*) either use **no standalone abstract icon at all** (pure bespoke wordmark) or fuse the mark **directly from the brand's own Latin/Chinese letterforms**.
-5. **Picking the "Least Bad" Cell on Try #1:** Treating a 6-cell exploration board as a forced multiple-choice test where one cell *must* win. If all 6 cells look like generic stock vectors, **reject the entire board** and rethink the structural concept from scratch.
+1. **The "App-Icon Squircle Container" Trap (`Masterbrand ≠ Sub-App Icon`):**
+   - **NEVER** enclose a corporate/holding Masterbrand symbol inside a rounded square or iOS squircle container (`[Blue Squircle with White Glyph Inside]`)!
+   - A colored squircle with a white letter or shape punched inside is the universal visual grammar of **a single utility SaaS sub-app** (*腾讯文档 Tencent Docs*, *飞书文档*, *钉钉*, *Jira*). Handing a holding group or platform company a squircle-boxed mark instantly reduces a masterbrand to a document widget!
+   - **Mandatory Standard:** A Masterbrand symbol MUST be a **free-standing, unbounded sculptural silhouette in open space** (*OpenAI*, *Airbnb*, *Apple*, *Nike*, *ByteDance*, *Huawei*, *Bank of China*, *Woolmark*). Squircles exist ONLY later as OS icon masks (`derivatives/icons/`), NEVER as the canonical mark itself!
+2. **The "Lazy First-Initial & Intra-Ecosystem Collision" Sin:**
+   - **NEVER** default to drawing a literal Latin initial (`T` for Tencent, `A` for Alibaba, `B` for ByteDance, `M` for Meta) in a box or ribbon without auditing **both** external trademarks (*Tesla*, *Smartisan 锤子*) AND **100% of the organization's own existing sub-product icons** (*e.g., 腾讯文档 is literally a wavy white T in a blue squircle; 微信 is dual bubbles; 腾讯视频 is play-facets*)!
+   - Colliding a Masterbrand pitch with one of the client's own sub-apps is an **instant disqualifier**. Abstract the entity's **kinetic philosophy or cultural etymology** (e.g., *soaring ascent `腾` + swift aerodynamic pulse `卂`*) as an original free-standing sculptural form!
+3. **The "2-Piece Tangram Cutout" Sin:** Slicing a square, circle, or hexagon into two plain geometric halves (`"quarter-circle + corner block"`, `"4-piece broken polygon T"`). Zero internal topology, zero eye movement, zero cognitive reward — parsed in 0.05s and forgotten in 0.1s.
+4. **The "2-Color Patchwork Split" Sin:** Coloring half A black and half B blue/red/terracotta on a simple geometric shape. That is the #1 tell of Looka/Fiverr template logos trying to disguise a weak silhouette. Truly iconic marks stand as **one unified, single-color sculptural entity** first.
+5. **The "Raw OS-Font Wordmark" & "15°-Slanted Esports Italic" Sin:**
+   - **NEVER** type a brand's canonical Chinese/Latin logotype (`A2`) in plain OS system fonts (`PingFang SC`, `Songti SC`, `Heiti`, `Inter`, `Helvetica`, `Georgia`) inside HTML or `<svg><text>`.
+   - **NEVER** mix clashing pointy Songti serif hooks on Chinese with geometric sans-serif Latin, or default to cheap 15°-slanted automotive/esports italics with speed-underline bars.
+   - **Mandatory Standard:** Engineer structurally harmonized bespoke CJK + Latin letterforms, upscale `4×` with anti-aliased smoothing, and vector-trace into `<path>`-only Bézier `.svg` masters.
+6. **The Forced `[Abstract Blob] + [Stacked Text]` Habit:** Reflexively slapping an unrelated abstract icon to the left of every brand name. Half the world's greatest modern tech, industrial, and cultural brands (*Sony*, *Stripe*, *Braun*, *Anthropic*, *Muji*, *Aesop*, *IBM*) either lead with a **pure bespoke sculptural wordmark** or pair it with an earned, free-standing sculptural emblem.
+7. **Picking the "Least Bad" Cell on Try #1:** Treating an exploration board as a forced multiple-choice test where one cell *must* win. If candidates collide with existing sub-apps or look like stock vectors, **reject the entire round** and rethink from first principles.
 
 ---
 
