@@ -98,6 +98,32 @@ Mood: <culture/product tone>. Keep low visual noise behind UI.
 No generated text, no extra logos, no watermark.
 ```
 
+## Bespoke 90°-Upright CJK + Latin Logotype Master Prompt (`gpt-image-2.6-sunburst` → `trace_svg`)
+
+Never type `A2` canonical wordmarks in OS system fonts (`PingFang`, `Songti`, `Inter`). Generate pure monochrome custom letterforms and trace to `<path>`-only `.svg`:
+
+```text
+Pure flat 2D vector bespoke bilingual logotype master for "<Brand_ZH> <BRAND_EN>", rendered in solid pure jet-black ink (#000000) centered on an immaculate pure white (#FFFFFF) canvas with generous 22% outer margin.
+Typography mechanism: strictly 90-degree upright architectural letterforms (ZERO 15-degree sports/automotive slant, ZERO red speed-underline bar) combining <sculpted contemporary Hei-Song stroke tension with razor-sharp chisel terminals / engineered geometric Neo-Grotesk with custom optical ink-traps> and custom-proportioned tracked uppercase Latin "<BRAND_EN>" <horizontally aligned / stacked cleanly beneath>.
+Single unified monochrome black silhouette ready for deterministic Bezier SVG tracing. No standalone icon, no 3D embossing, no paper texture, no grey shading, no watermark.
+```
+
+## Museum-Grade Volumetric Brand IP & 10-Pose Sheet Prompts (When `b13` Selected)
+
+When a media, cultural, entertainment, consumer, or youth brand includes an IP engine (`b13`), reject childish flat clipart; build **MEGA 1000% collector art-toy craft** on `#FFFFFF` for clean two-pass RGBA keying (`references/benchmark-portfolio-knowhow.md`):
+
+```text
+# 1. Hero Studio Master (1:1, pure #FFFFFF cyclorama -> Two-Pass RGBA Cutout)
+Museum-grade MEGA 1000% designer art-toy 3D full-body studio portrait of "<IP_Name>" for <Brand>, standing centered from head to toe with 12% margin on a seamless pure flat white (#FFFFFF) background.
+Reference 1 locks exact canonical emblem geometry on <chest/accessory>; Reference 2 locks exact brand palette (<matte obsidian / ceramic alabaster / CNC anodized silver / translucent signal visor>).
+Materiality: tactile matte vinyl, tailored composite architectural coat/attire, precision CNC-milled metal hardware, subtle realistic contact shadow under feet only. Strictly zero enclosed grey shadows between ankles or straps. No text, no pedestal, no dark backdrop.
+
+# 2. 10-Pose Character Turnaround & Domain Action Sheet (3:2, pure #FFFFFF)
+Clean 2-row × 5-column studio character turnaround and action sheet (10 full-body figures total) on pure solid white (#FFFFFF). Reference 1 locks 100% identical character proportions, attire, hardware, and colors.
+Row 1: FRONT, SIDE, BACK orthographic turnaround views, plus 2 domain-specific studio actions (<Action_4>, <Action_5>).
+Row 2: 5 distinct expressive domain actions (<Action_6> .. <Action_10>) with crisp minimal English monospace labels beneath each figure and generous white spacing so zero ears, props, or feet clip.
+```
+
 ## Flat-2D Brand Manual Spread Prompt (`gpt-image-2.6` Page-First Ref-DAG)
 
 Use when generating reference pages/spreads for a Brand VI Manual (`references/page-ref-dag-and-reconstruction.md`). Always pre-pad Wave-0 canonical anchors to the exact spread aspect ratio (`1500×1000` opaque `#FFFFFF` for `3:2`) so `--ref` preserves landscape framing:

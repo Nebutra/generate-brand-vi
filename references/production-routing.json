@@ -46,7 +46,7 @@
     "c12": {"phase": "independent-product-systems", "producer": "accessibility-spec", "gate": "strategy-approved", "output": "requirements+test-matrix"},
     "c13": {"phase": "independent-product-systems", "producer": "ecosystem-architecture", "gate": "strategy-approved", "output": "identity-rules+components"},
     "c14": {"phase": "independent-product-systems", "producer": "motion-sonic-system", "gate": "strategy-approved", "output": "motion-spec+audio-handoff"},
-    "g1": {"phase": "governance-packaging", "producer": "brand-book-and-hub", "gate": "mark-approved", "output": "monograph-pdf+brand-hub-html+manifest+handoffs"}
+    "g1": {"phase": "governance-packaging", "producer": "brand-book-and-hub", "gate": "mark-approved", "output": "case-study-png+monograph-pdf+brand-hub-html+manifest+handoffs"}
   },
   "item_overrides": {
     "a1-01": {"phase": "mark-development", "producer": "identity-design", "gate": "strategy-approved", "output": "vector-master+raster-proofs", "creates_gate": "mark-approved"},

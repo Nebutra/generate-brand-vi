@@ -86,7 +86,7 @@ git clone https://github.com/Nebutra/generate-brand-vi.git ~/.codex/skills/gener
 
 两套技能保持严格的职责解耦：
 - **`generate-image`** 只做 **通用规模化生图与 v3 DAG 调度引擎**（`--dag-file`、多父节点 `refs:`、`--stage` 分波执行、`--resume` 内容哈希缓存与级联失效、`grid:` 切片、本地零成本 `kind: render`、`trace_svg`、`kind: stitch` 与检视画廊）。
-- **`generate-brand-vi`** 专注 **品牌策略、90+ 自主标志打磨、全书内容设计、平面排版提示词工程、多层交叉 Brand Ref-DAG 关系编排、以及多模态 `read` 结构化重建**，通过 `scripts/run_brand_image_dag.py` 直接调用 `generate-image`（默认 `mox` / `gpt-image-2.6-sunburst`，自动复用全局 `MOX_API_KEY`）。
+- **`generate-brand-vi`** 专注 **品牌策略、90+ 自主标志与定制字标打磨、内置行业标杆实战 Know-How（`references/benchmark-portfolio-knowhow.md`）、全书内容设计、平面排版提示词工程、多层交叉 Brand Ref-DAG 关系编排、多模态 `read` 结构化重建与自动化标杆质量门禁（`scripts/audit_benchmark_quality.py`）**，通过 `scripts/run_brand_image_dag.py` 直接调用 `generate-image`（默认 `mox` / `gpt-image-2.6-sunburst`，自动复用全局 `MOX_API_KEY`）。
 
 ```bash
 git clone https://github.com/TsekaLuk/generate-image.git ~/.claude/skills/generate-image

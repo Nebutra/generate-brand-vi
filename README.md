@@ -89,7 +89,7 @@ The interface metadata lives in [`agents/openai.yaml`](agents/openai.yaml).
 
 `generate-brand-vi` keeps responsibilities cleanly separated:
 - **`generate-image`** handles **general-purpose scalable image generation and v3 DAG orchestration** (`--dag-file`, multi-parent `refs:`, `--stage`, `--resume` content-hash invalidation, `grid:` auto-slicing, local `kind: render` anchors, `trace_svg`, `kind: stitch`, contact sheets & galleries).
-- **`generate-brand-vi`** owns **Brand Strategy, Autonomous 90+ Mark Craft, Book Content Design, Editorial Spread Prompt Engineering, Multi-Hop Brand Ref-DAG Topology, and Vision-Read Structured Reconstruction**, delegating DAG execution via `scripts/run_brand_image_dag.py` (`mox` / `gpt-image-2.6-sunburst` by default, reusing global `MOX_API_KEY`).
+- **`generate-brand-vi`** owns **Brand Strategy, Autonomous 90+ Mark & Bespoke Logotype Craft, Industry-Benchmark Portfolio Know-How (`references/benchmark-portfolio-knowhow.md`), Book Content Design, Editorial Spread Prompt Engineering, Multi-Hop Brand Ref-DAG Topology, Vision-Read Structured Reconstruction, and Deterministic Benchmark Quality Auditing (`scripts/audit_benchmark_quality.py`)**, delegating DAG execution via `scripts/run_brand_image_dag.py` (`mox` / `gpt-image-2.6-sunburst` by default, reusing global `MOX_API_KEY`).
 
 ```bash
 git clone https://github.com/TsekaLuk/generate-image.git ~/.claude/skills/generate-image

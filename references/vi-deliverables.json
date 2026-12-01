@@ -48,7 +48,7 @@
     "b10": {"name": "销售店面应用规范", "layer": "L3", "role": "touchpoint", "fulfillment": "visual-ready-handoff", "items": ["销售店面外观", "室内环境", "门头设计", "店面招聘", "导购流程图版式规范", "橱窗形象规范", "收银台形象规范", "店内形象墙", "店内展台", "货架", "货柜", "中岛柜", "立墙灯箱", "垃圾桶"]},
     "b11": {"name": "厂房（生产）车间应用规范", "layer": "L3", "role": "touchpoint", "fulfillment": "visual-ready-handoff", "items": ["企业厂房大门形象", "企业厂房外墙形象", "生产车间部门标示牌", "生产车间平面指示图", "车间标语牌", "车间工位标识牌", "车间生产流程标示牌", "物料管理标签", "生产车间5S/7S标识牌"]},
     "b12": {"name": "室内外指示应用规范", "layer": "L3", "role": "touchpoint", "fulfillment": "visual-ready-handoff", "items": ["公司名称标识牌", "部门标示牌", "玻璃门横贴（防撞条）", "楼层标识牌", "立地式标识牌", "停车场区域指示", "欢迎标语牌", "禁止停车牌"]},
-    "b13": {"name": "吉祥物IP形象", "layer": "L2", "role": "substitutable-engine", "fulfillment": "visual-ready-handoff", "items": ["吉祥物彩色稿及造型说明", "吉祥物三视图", "吉祥物基本动态造型", "企业吉祥物造型单色印刷规范", "吉祥物应用规范设定", "吉祥物3D立体效果图", "吉祥物动画动态图"]},
+    "b13": {"name": "品牌超级IP与典藏形象系统", "layer": "L2", "role": "substitutable-engine", "fulfillment": "visual-ready-handoff", "items": ["超级IP主形象设定与精抠透明通道母版（RGBA）", "角色标准三视图与十态场景动作库（10-Pose Sheet）", "数字产品缺省与空状态3D视觉插画（Empty States）", "IP单色印记与徽章简化规范", "限量典藏雕塑摆件与光学亚克力珍藏罩设定", "模切贴纸包（Kiss-Cut Stickers）与周边应用规范", "IP动态演绎与循环表情/动作设定"]},
     "b14": {"name": "提案白皮书与出版编辑系统", "layer": "L3", "role": "touchpoint", "fulfillment": "full-auto", "items": ["商业提案与融资路演Deck母版体系", "技术白皮书与行业研究报告版式规范", "企业画册与年度报告封面及内页网格", "案例研究（Case Study）长卷与版式模板", "新闻通稿与媒体资料包（Press Kit）模板"]},
     "b15": {"name": "现代新媒体与内容传播引擎", "layer": "L3", "role": "touchpoint", "fulfillment": "full-auto", "items": ["多平台社交矩阵头像背景与OG分享卡", "公众号小红书知乎推文头图与长图排版规范", "短视频与B站YouTube封面及片头落版模板", "播客与音频节目封面系统", "品牌信息图与科研/商业数据发布卡片"]},
     "b16": {"name": "活动发布会舞台与影视应用", "layer": "L3", "role": "touchpoint", "fulfillment": "visual-ready-handoff", "items": ["品牌发布会与峰会主视觉KV", "主舞台超大LED屏幕视觉与演讲画面规范", "会务签到墙胸牌手环桌卡与议程手册", "行业展会特装展位空间视觉概念", "影视片头片尾落版与演职/署名规范"]},
@@ -69,14 +69,14 @@
     "c12": {"name": "AI产品无障碍", "layer": "L3", "role": "touchpoint", "fulfillment": "full-auto", "items": ["流式内容屏幕阅读器播报", "完整键盘操作与焦点管理", "减少动态及静态回退", "非颜色依赖状态表达", "可暂停动态输出", "代码图表引用语义结构", "自动更新内容的用户控制", "多语言与认知可访问性检查"]},
     "c13": {"name": "模型Agent与生态品牌架构", "layer": "L3", "role": "touchpoint", "fulfillment": "full-auto", "items": ["产品模型Agent品牌主从关系", "第一方与第三方模型标识", "Agent头像名称能力与权限", "插件连接器模板技能图标", "Official Verified Community状态", "市场卡片详情页及安装授权", "客户自定义Agent共存规则", "生态资产审核与下架状态"]},
     "c14": {"name": "AI动态与声音系统", "layer": "L3", "role": "touchpoint", "fulfillment": "visual-ready-handoff", "items": ["AI唤醒理解生成完成动效", "非误导性思考与进度表达", "流式响应节奏", "工具调用及多Agent切换动效", "批准警告成功错误提示音", "视频演示与产品发布动效", "Reduced Motion及静态回退", "声音版权格式与响度规范"]},
-    "g1": {"name": "品牌规范书在线中心与资产治理", "layer": "L4", "role": "governance", "fulfillment": "full-auto", "items": ["完整出版级VI品牌规范书（高保真PDF）", "交互式在线品牌中心（Brand Hub HTML）", "生产级矢量与Design Tokens源资产包（canonical+derivatives）", "品牌资产清单与版本维护规范", "外部供应商与法务交接说明书（External Handoff Briefs）"]}
+    "g1": {"name": "品牌规范书在线中心与资产治理", "layer": "L4", "role": "governance", "fulfillment": "full-auto", "items": ["标杆级全案视觉长卷（Behance Case-Study Long Scroll 2160px PNG）", "完整出版级VI品牌规范书（高保真PDF）", "交互式在线品牌中心（Brand Hub HTML）", "生产级真矢量与Design Tokens源资产包（canonical+derivatives）", "品牌资产清单与SHA-256纯度核验规范", "外部供应商与法务交接说明书（External Handoff Briefs）"]}
   },
   "profiles": {
     "digital-product": ["s1", "s2", "a1", "a2", "a3", "a4", "a5", "a7", "a8", "a9", "b2", "b14", "b15", "b17", "c1", "c9", "c12", "g1"],
     "ai-saas": ["s1", "s2", "a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a11", "b2", "b14", "b15", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12", "c13", "c14", "g1"],
     "deep-tech-hardware": ["s1", "s2", "a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10", "a11", "b1", "b3", "b12", "b14", "b15", "b16", "b17", "b18", "c8", "c10", "g1"],
     "b2b-enterprise": ["s1", "s2", "a1", "a2", "a3", "a4", "a5", "a7", "a8", "a9", "b1", "b2", "b9", "b12", "b14", "b15", "b16", "b17", "c10", "g1"],
-    "media-cultural": ["s1", "s2", "a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10", "a11", "b1", "b5", "b8", "b14", "b15", "b16", "g1"],
+    "media-cultural": ["s1", "s2", "a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10", "a11", "b1", "b2", "b3", "b5", "b8", "b12", "b13", "b14", "b15", "b16", "b17", "g1"],
     "corporate": ["s1", "s2", "a1", "a2", "a3", "a4", "a5", "a7", "a8", "b1", "b2", "b4", "b5", "b8", "b9", "b12", "b14", "g1"],
     "consumer-product": ["s1", "s2", "a1", "a2", "a3", "a4", "a5", "a7", "a8", "a9", "a10", "b2", "b3", "b5", "b6", "b8", "b13", "b15", "b19", "g1"],
     "retail": ["s1", "s2", "a1", "a2", "a3", "a4", "a5", "a7", "a8", "a9", "a10", "b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "b9", "b10", "b12", "b13", "b15", "b19", "g1"],

@@ -10,7 +10,23 @@ description: Create or migrate a modular brand/VI kit and production asset pipel
 Create brand systems that behave like water: take the shape of the project, product surface, culture, and philosophy before hardening into assets. Do not start with a logo prompt. Start with the target structure, existing repo conventions, product consumption paths, and the brand's meaning.
 
 **Clean Skill Boundary (`generate-brand-vi` → `generate-image`):**
-`generate-brand-vi` owns **brand strategy, autonomous 90+ mark craft, 5-layer VI scope, book/page content architecture, brand editorial prompt engineering, multi-hop Brand Ref-DAG design, vision-read structured reconstruction, and repo integration**. It delegates **general-purpose scalable image generation and DAG execution** (`--dag-file` v3, multi-parent `refs:`, `--stage`, `--resume` content-hash invalidation, `grid:` slicing, `kind: render`, `trace_svg`, `kind: stitch`, contact sheets & galleries) directly to the companion `generate-image` skill — never duplicating provider/DAG engine logic.
+`generate-brand-vi` owns **brand strategy, autonomous 90+ mark & bespoke logotype craft, 5-layer VI scope, book/page content architecture, brand editorial prompt engineering, multi-hop Brand Ref-DAG design, vision-read structured reconstruction, Behance case-study assembly, and repo integration**. It delegates **general-purpose scalable image generation and DAG execution** (`--dag-file` v3, multi-parent `refs:`, `--stage`, `--resume` content-hash invalidation, `grid:` slicing, `kind: render`, `trace_svg`, `kind: stitch`, contact sheets & galleries) directly to the companion `generate-image` skill — never duplicating provider/DAG engine logic.
+
+## Non-Negotiable Industry-Benchmark Quality Bar (Zero User Nudging Required)
+
+**Style (`风格`) and Benchmark Quality (`行业标杆作品质量`) are strictly orthogonal.** Aesthetic style adapts to the client's domain (`references/aesthetic-art-direction.md`), whereas craft density, bespoke vector originality, ecosystem depth, and visual polish MUST rival **Behance Featured / PlusX / Koto / Collins / Studio Dumbar / Pentagram / Gentle Monster** on **Run #1 without waiting for user reminders**. Read `references/benchmark-portfolio-knowhow.md` on Turn 1 and enforce all five iron laws by default:
+
+1. **Bespoke Outlined Bézier Identity (`Zero OS-Font Wordmarks`):**
+   - **HARD BAN:** Never type a brand's canonical Chinese/Latin logotype (`A2`) in plain OS system fonts (`PingFang SC`, `Songti SC`, `Heiti`, `Inter`, `Helvetica`, `Georgia`) inside HTML or `<svg><text>`, and never settle for cheap 15°-slanted sports/esports italics with red speed bars.
+   - **Standard:** Generate **90°-upright bespoke sculptural CJK + Latin letterforms** (`horizontal` + `stacked` lockups) alongside a **90+ single-color emblem**, and deterministically vector-trace all canonical marks into `<path>`-only Bézier `.svg` masters (`generate_image.trace.trace_image_to_svg`).
+2. **3-Layer Art-Direction Density (`Ban Sparse HTML Wireframes` / 拒绝“假极简、真单薄”):**
+   - Never ship flat 1-layer CSS wireframes (`1px` bordered divs on bare beige/white). Compose every showcase section and spread across **3 simultaneous spatial layers**: **(a) Architectural Ground** (high-contrast obsidian / alabaster / calibrated signal fields + `2%–4%` monumental typographic watermarks + split geometry), **(b) Mid Bento & Spec System** (precision Bento cards, `1px` hairlines, monospace coordinates, pill tags, uncropped studio plates), and **(c) Foreground Breakout** (true `RGBA` alpha-cutout 3D/sculptural heroes with realistic drop shadows).
+3. **Automatic Domain-Complete Ecosystem Depth (Never Stop at "Logo + Business Card"):**
+   - Automatically expand flagship proof surfaces for the brand's domain track (`references/benchmark-portfolio-knowhow.md` §3) without waiting to be asked: **Core Vector Identity + Icon Ramp** → **Super-Color & Bilingual Type Specimen** → **Real Multi-Platform Product UI** (3-Phone Mobile App Trio + 5K Desktop Platform UI + W3C DTCG Tokens) → **Signature Expression Engine** (*Track A Tech:* Dual Parametric Auxiliary Graphics + 16-Icon Vector Grid; *Track B Media/Culture/Consumer:* **MEGA 1000% Collector Volumetric IP + 10-Pose Studio Sheet + 3D Product Empty States**) → **Tactile Packaging & Collector Merch** (VIP box/bag/lanyard kit, numbered `001/500` beveled optical acrylic case or hardware CMF unit, 8-piece kiss-cut vinyl stickers, cotton letterpress card & clothbound monograph) → **3 Blockbuster 16:9 Spatial & OOH Campaign Plates**.
+4. **Defect-Free Production Physics:**
+   - Run **two-pass studio-white RGBA keying** (exterior border flood-fill + enclosed interior white pockets between ankles/headbands/straps) verified over `#0B0C0F` obsidian; **ban `heal_band` rectangular smudge patches**; enforce `object-fit: contain` on isolated studio sheets/products so zero ears, pedestals, or sticker borders clip; lock explicit `grid-template-rows` + `min-height: 0` in fixed PDF canvases so images never overflow `P.01 / P.02` folios; eliminate CJK single-character headline orphans.
+5. **Default 4-Piece Flagship Deliverable Suite + Programmatic Quality Gate:**
+   - Unless scoped to a narrow single-file task, always deliver all four verified artifacts together: **`<BRAND>_BRAND_CASE_STUDY.png`** (`2160px` wide retina Behance long scroll audited section-by-section), **`<BRAND>_BRAND_BOOK.pdf`** (`300×200mm` `3:2` landscape monograph), **`<BRAND>_BRAND_HUB.html`**, and **`deliverables_package/` + `brand-asset-manifest.json`** — and pass **`scripts/audit_benchmark_quality.py`** + **`scripts/validate_brand_asset_manifest.py`** before delivery.
 
 ## Workflow
 
@@ -39,11 +55,11 @@ Create brand systems that behave like water: take the shape of the project, prod
    - Write or update a `visual-identity.md` / `brand-vi-inventory.md` style document before mass generation.
    - Use `references/workflow.md` for the decision gates.
 
-4. **Derive iconic mark architecture via an Autonomous Top-Agency "90+ Pool" Loop.**
-   - Read `references/logo-craft-and-aesthetics.md` and `references/design-theory.md` before exploring any mark.
+4. **Derive iconic mark & bespoke logotype architecture via an Autonomous Top-Agency "90+ Pool" Loop.**
+   - Read `references/logo-craft-and-aesthetics.md`, `references/benchmark-portfolio-knowhow.md`, and `references/design-theory.md` before exploring any mark or wordmark.
    - Explore across genuinely distinct **iconic mark archetypes** — (1) Pure Sculptural Wordmark / Optical-Quirk Logotype (no gratuitous abstract icon!), (2) Monogram / Rotational Ambigram / Letter-Fused Wit, (3) Topological Interlock / Op-Art Continuity, (4) Heraldic Radial / *Kamon* Crest — rather than 6 variations of sliced squares or parallelograms.
-   - Lock the mark in **pure single-color monochrome** first (banning 2-color patchwork splits on weak shapes).
-   - **Autonomous Executive Creative Director (ECD) Gate (No Human in the Loop by default):** Unless the user explicitly requests step-by-step co-review, do NOT stop after rough Round 1 boards to ask the user to pick or approve Step 2. Score every candidate privately on the 100-point rubric in `references/logo-craft-and-aesthetics.md`; **NEVER pick a 60-point logo out of 30-point drafts.** Hard-reject mediocre boards, pivot archetypes, and run refinement sprints until you have a genuine **90+ finalist pool**, select the strongest 90+ master, lock clean opaque masters + `.svg` vectors, and immediately drive the rest of the agency pipeline (anchors → touchpoints → monograph book → final visual PDF audit) autonomously to finished delivery.
+   - Lock both the standalone symbol AND the **bespoke 90°-upright CJK/Latin wordmarks (`horizontal` + `stacked`)** in **pure single-color monochrome** first — banning 2-color patchwork splits, 15°-slanted esports italics, and raw OS system-font `<text>` wordmarks.
+   - **Autonomous Executive Creative Director (ECD) Gate (No Human in the Loop by default):** Unless the user explicitly requests step-by-step co-review, do NOT stop after rough Round 1 boards to ask the user to pick or approve Step 2. Score every candidate privately on the 100-point rubric in `references/logo-craft-and-aesthetics.md`; **NEVER pick a 60-point logo out of 30-point drafts.** Hard-reject mediocre boards, pivot archetypes, and run refinement sprints until you have a genuine **90+ finalist pool**, select the strongest 90+ symbol and bespoke wordmark masters, deterministically trace clean `<path>`-only `.svg` vectors (`trace_image_to_svg`), and immediately drive the rest of the agency pipeline (Wave-0 anchors → flagship product UI / IP / packaging / campaign plates → reference spreads → structured reconstruction → Behance Case-Study long scroll → visual & script QA) autonomously to finished delivery.
 
 5. **Design and run the Multi-Hop Brand Ref-DAG via `generate-image` (Page-First `image 2.6` Workflow).**
    - Read `references/page-ref-dag-and-reconstruction.md`, `references/generation-dag.md`, and `references/prompt-patterns.md` before building any production or book DAG.
@@ -78,7 +94,7 @@ Create brand systems that behave like water: take the shape of the project, prod
    - Visually inspect critical assets in context, especially dock/app icons and first-run/empty states.
    - Validate each asset class at its native target ratio and dimensions. Regenerate an incompatible master rather than normalizing it with a crop that changes the approved composition.
    - Read `references/consumer-integration.md`. Keep the design workspace outside the product repo; import only approved canonical assets, required derivatives, evidence, licenses, manifest, and operational `AGENTS.md` guidance.
-   - Run manifest validation with its production plan and `--production-complete` before claiming delivery. Add a repo-side `brand-check` for checksums, stale derivatives, legacy references, SVG/font structure, and consumer paths.
+   - Run manifest validation (`scripts/validate_brand_asset_manifest.py --production-complete`) AND the deterministic benchmark quality gate (`scripts/audit_benchmark_quality.py <delivery_root>`) before claiming delivery. Add a repo-side `brand-check` for checksums, stale derivatives, legacy references, SVG/font structure, and consumer paths.
 
 9. **Commit only after hygiene.**
    - Scan for legacy names, rejected paths, stale generated outputs, and old remote/upstream references when a full brand migration is requested.
@@ -86,13 +102,15 @@ Create brand systems that behave like water: take the shape of the project, prod
 
 ## Useful Resources
 
+- `scripts/audit_benchmark_quality.py`: deterministic pre-delivery benchmark quality gate (enforces `<path>`-only bespoke SVGs with zero OS-font `<text>` tags, verified RGBA transparency, `2160px` Case-Study long scroll + PDF + Hub completeness, and zero draft/telemetry leakage).
 - `scripts/scan_brand_assets.py`: inventory likely brand files and text hits in a repo.
 - `scripts/create_brand_vi_scaffold.py`: create a neutral brand-VI scaffold in a target repo.
 - `scripts/compile_brand_vi_scope.py`: recompile an edited item-level scope without overwriting identity strategy or image work.
 - `scripts/run_brand_image_dag.py`: zero-config adapter for the installed `generate-image` backend; dry-run by default.
 - `scripts/compile_brand_image_dag.py`: compile exploration or post-approval production DAGs from one stable prompt contract and emit prompt/reference hashes.
-- `scripts/validate_brand_asset_manifest.py`: dependency, status, file, PNG-dimension, aspect-ratio, and acceptance validator for production manifests.
+- `scripts/validate_brand_asset_manifest.py`: dependency, status, file, outlined-SVG, PNG-dimension, aspect-ratio, and acceptance validator for production manifests.
 - `scripts/update_brand_asset_state.py`: calculate output metadata, record review state, sync terminal plan state, and invalidate descendants after canonical changes.
+- `references/benchmark-portfolio-knowhow.md`: mandatory Turn-1 cold-start playbook for Behance-Featured / PlusX / Koto craft density, bespoke CJK/Latin Bézier wordmarks, domain-complete flagship asset matrices, two-pass RGBA cutout keying, layout micro-physics, and the 4-piece deliverable contract.
 - `references/workflow.md`: detailed process, decision gates, and “water-shape” interpretation.
 - `references/asset-taxonomy.md`: product-consumable asset checklist.
 - `references/ai-saas-acceptance.md`: testable C1-C14 product-flow, state, accessibility, trust, lifecycle, ecosystem, motion, and sound acceptance profiles.

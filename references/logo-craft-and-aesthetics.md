@@ -7,12 +7,16 @@
 
 ---
 
-## 1. The Four Deadly Sins of Amateur / AI Logos (HARD BAN)
+## 1. The Five Deadly Sins of Amateur / AI Logos (HARD BAN)
 
 1. **The "2-Piece Tangram Cutout" Sin:** Slicing a square, circle, or hexagon into two plain geometric halves (`"quarter-circle + corner block"`, `"two offset parallelograms"`). Zero internal topology, zero eye movement, zero cognitive reward — parsed in 0.05s and forgotten in 0.1s.
 2. **The "2-Color Patchwork Split" Sin:** Coloring half A black and half B blue/red/terracotta on a simple geometric shape. That is the #1 tell of Looka/Fiverr template logos trying to disguise a weak silhouette. Truly iconic marks (*OpenAI*, *Chase*, *Woolmark*, *Apple*, *Nike*, *Chanel*, *Bank of China*, *Vercel*, *Anthropic*) stand as **one unified, single-color sculptural entity** first; color lives across the system, rarely as a two-tone patchwork split on a minimal symbol.
-3. **The Forced `[Abstract Blob] + [Stacked Text]` Habit:** Reflexively slapping an unrelated abstract icon to the left of every brand name. Half the world's greatest modern tech, industrial, and cultural brands (*Anthropic*, *Stripe*, *Braun*, *Sony*, *Muji*, *Aesop*, *Prada*, *IBM*) either use **no standalone abstract icon at all** (pure bespoke wordmark) or fuse the mark **directly from the brand's own Latin/Chinese letterforms**.
-4. **Picking the "Least Bad" Cell on Try #1:** Treating a 6-cell exploration board as a forced multiple-choice test where one cell *must* win. If all 6 cells look like generic stock vectors, **reject the entire board** and rethink the structural concept from scratch.
+3. **The "Raw OS-Font Wordmark" & "15°-Slanted Esports Italic" Sin:**
+   - **NEVER** type a brand's canonical Chinese/Latin logotype (`A2`) in plain OS system fonts (`PingFang SC`, `Songti SC`, `Heiti`, `Inter`, `Helvetica`, `Georgia`) inside HTML or `<svg><text>`! That instantly betrays an amateur wireframe.
+   - **NEVER** default to cheap 15°-slanted automotive/sports/esports italics with red speed-underline bars for corporate, tech, cultural, or luxury brands.
+   - **Mandatory Standard:** Engineer **90°-upright bespoke sculptural CJK + Latin letterforms** (e.g., contemporary sculpted Hei-Song with razor chisel terminals, custom geometric ink-traps, or unified architectural ligatures) and vector-trace them into `<path>`-only Bézier `.svg` masters (`*-wordmark-horizontal.svg`, `*-wordmark-stacked.svg`).
+4. **The Forced `[Abstract Blob] + [Stacked Text]` Habit:** Reflexively slapping an unrelated abstract icon to the left of every brand name. Half the world's greatest modern tech, industrial, and cultural brands (*Anthropic*, *Stripe*, *Braun*, *Sony*, *Muji*, *Aesop*, *Prada*, *IBM*) either use **no standalone abstract icon at all** (pure bespoke wordmark) or fuse the mark **directly from the brand's own Latin/Chinese letterforms**.
+5. **Picking the "Least Bad" Cell on Try #1:** Treating a 6-cell exploration board as a forced multiple-choice test where one cell *must* win. If all 6 cells look like generic stock vectors, **reject the entire board** and rethink the structural concept from scratch.
 
 ---
 

@@ -61,7 +61,10 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def validate_svg(path: Path) -> list[str]:
+MARK_VECTOR_KEYWORDS = ("symbol", "wordmark", "logotype", "lockup", "emblem", "mark", "logo")
+
+
+def validate_svg(path: Path, asset_class: str = "") -> list[str]:
     try:
         root = ET.parse(path).getroot()
     except (ET.ParseError, OSError) as error:
@@ -71,6 +74,7 @@ def validate_svg(path: Path) -> list[str]:
         errors.append("SVG root element is not <svg>")
     if not root.get("viewBox"):
         errors.append("SVG requires viewBox")
+    tags = [element.tag.rsplit("}", 1)[-1] for element in root.iter()]
     graphic_names = {
         "path",
         "rect",
@@ -82,10 +86,17 @@ def validate_svg(path: Path) -> list[str]:
         "text",
         "use",
     }
-    if not any(
-        element.tag.rsplit("}", 1)[-1] in graphic_names for element in root.iter()
-    ):
+    if not any(tag in graphic_names for tag in tags):
         errors.append("SVG contains no graphic elements")
+    lowered_target = f"{asset_class} {path.stem}".lower()
+    if any(keyword in lowered_target for keyword in MARK_VECTOR_KEYWORDS):
+        if "text" in tags or "tspan" in tags:
+            errors.append(
+                "canonical mark/wordmark SVG must use outlined vector paths rather than OS-font <text>"
+            )
+        vector_shapes = {"path", "polygon", "circle", "rect", "ellipse", "polyline"}
+        if not any(tag in vector_shapes for tag in tags):
+            errors.append("canonical mark/wordmark SVG contains no vector shape geometry")
     return errors
 
 
@@ -259,7 +270,10 @@ def validate_manifest(
                     )
 
         if resolved.suffix.lower() == ".svg" and resolved.is_file():
-            errors.extend(f"{prefix}: {error}" for error in validate_svg(resolved))
+            errors.extend(
+                f"{prefix}: {error}"
+                for error in validate_svg(resolved, str(asset.get("assetClass", "")))
+            )
         if resolved.suffix.lower() in {".ttf", ".otf", ".woff2"} and resolved.is_file():
             errors.extend(
                 f"{prefix}: {error}" for error in validate_font_header(resolved)
