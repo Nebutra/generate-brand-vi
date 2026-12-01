@@ -41,7 +41,9 @@ FORBIDDEN_TEXT_PATTERNS = (
     re.compile(r"EXPLORATION\s+BOARD", re.IGNORECASE),
     re.compile(r"_private_exploration", re.IGNORECASE),
     re.compile(r"gpt-image-2\.6", re.IGNORECASE),
-    re.compile(r"淘汰候选|草稿拼版"),
+    re.compile(r"FORBIDDEN\s+HYPE", re.IGNORECASE),
+    re.compile(r"deliverables_package/", re.IGNORECASE),
+    re.compile(r"淘汰候选|草稿拼版|禁用浮夸营销词"),
 )
 
 

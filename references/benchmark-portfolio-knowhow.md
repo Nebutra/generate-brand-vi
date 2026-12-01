@@ -5,7 +5,7 @@
 
 ---
 
-## 1. The Five Root Failure Modes That Destroy Quality (HARD BAN)
+## 1. The Six Root Failure Modes That Destroy Quality (HARD BAN)
 
 | # | Fatal Anti-Pattern (INSTANT FAILURE) | Why It Looks Amateur | Mandatory Top-Agency Standard |
 | :-: | :--- | :--- | :--- |
@@ -14,6 +14,7 @@
 | **3** | **Mismatched CJK/Latin Wordmarks or Raw OS System Fonts** | Typing `A2` wordmarks in `PingFang`/`Songti`/`Inter` (`<svg><text>`) looks unfinished; mixing pointy serif CJK hooks with sans-serif Latin looks incoherent; low-res `potrace` leaves staircase bumps. | Generate **structurally harmonized CJK + Latin bespoke letterforms** (e.g., pure architectural Geometric Hei paired with matching custom Neo-Grotesk for tech/enterprise; sculpted editorial Song/Serif for cultural/luxury), `4×` upscaled + smooth Gaussian pre-pass before Bezier tracing so curves are razor-smooth. |
 | **4** | **Forcing Corporate/Tech Titans Into a Toy-Mascot / Sticker-Pack Template** | Turning a global technology/cloud/AI masterbrand (like Tencent, Sony, OpenAI, Stripe) into a giant gamer-goggle toy penguin pitch deck with sticker packs destroys institutional gravitas. | **Calibrate Ecosystem Architecture to True Institutional Stature (§2):** Global tech/enterprise masterbrands lead with **Masterbrand + Sub-Brand Lockups**, **Parametric Auxiliary Graphics**, **16-Icon Optical Grid**, **Native Console & Mobile UI + DTCG Tokens**, **Motion Physics**, **Industrial/Architectural CMF**, **Executive Cotton Print**, and **Global HQ/Keynote Spatial Systems**. |
 | **5** | **Cropped Bezels, Smudge Patches (`heal_band`), or Draft Leakage** | Slicing off phone/monitor bezels with `object-fit: cover`, smudging text with rectangular pixel strips, or leaking rejected exploration boards screams amateur automation. | Match container aspect ratios to reference spreads, keep text-free clean photography plates, verify every reconstructed PDF spread side-by-side against its `image 2.6` blueprint via `read_file`, and pass `scripts/audit_benchmark_quality.py`. |
+| **6** | **Leaking Internal DO-NOT Rules, Banned Buzzword Lists, or Pipeline Paths Into Client Copy** | Splashing red-strikethrough *"FORBIDDEN HYPE VOCABULARY / 禁用浮夸营销词"*, defensive anti-collision lectures (*"严禁回流"*), or internal folder names (`deliverables_package/`) onto a client's Brand Manual exposes AI prompt-constraint mechanics instead of editorial craft. | **100% Affirmative Institutional Voice:** Client-facing manuals present positive voice principles, calibrated usage specs, and real brand language; keep every negative prompt, anti-slop heuristic, and internal delivery path strictly off client-facing pages (enforced by `scripts/audit_benchmark_quality.py`). |
 
 ---
 
