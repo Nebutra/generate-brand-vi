@@ -65,9 +65,11 @@ Use `gpt-image-2.6-sunburst` as the default model for precision editorial grids,
 6. **Single-Story Clarity on Physical/Spatial Spreads:**
    Even when a Wave-4 node references 5–6 upstream parents, stage **1–2 cohesive hero artifacts** with prime-lens optical realism (`50mm/85mm`), never a crowded 7-item tabletop dump.
 
-### Pillar 3 · Multi-Hop DAG Ref Topology (`Wave 0 → Wave 4`)
+### Pillar 3 · Agent-in-the-Loop Evolutionary Tree-Search DAG Topology (`Expand → Compare → Crossover → Promote`)
 
-Structure the page DAG into **5 topological waves** (`--stage`) so foundational visual DNA locks first and cascades cleanly across 4–6 hops:
+**NEVER treat Stage A as a skinny 1-shot linear gamble** (`1 prompt -> 1 image -> pray`). A single static pass wastes the Agent's strongest capability — **multimodal comparative aesthetic judgment, hypothesis branching, trait crossover, and recursive refinement**.
+
+Instead, orchestrate Stage A as a **growing, Agent-steered evolutionary search tree** (`45–80+` total generated nodes across 4–5 waves) where every **Keystone Node** branches horizontally, undergoes pairwise multimodal tournament critique (`read_file`), optionally breeds Depth-2/Depth-3 multi-parent crossover children, and promotes ONLY the highest-scoring winner (`>= 92/100`) to unlock downstream waves:
 
 ```text
 Wave 0 (w0_anchors, local kind:render, ¥0)
@@ -76,54 +78,71 @@ Wave 0 (w0_anchors, local kind:render, ¥0)
   └── w0_palette_3x2     (canonical tonal proportion columns on 1500×1000 opaque white)
         │
         ▼
-Wave 1 (w1_master_dna — inspect & approve via read_file BEFORE Wave 2!)
-  ├── p01_cover          <- [w0_symbol_3x2, w0_wordmark_3x2, w0_palette_3x2]
-  ├── p02_index_grid     <- [p01_cover, w0_symbol_3x2, w0_palette_3x2]        (Master Editorial Grid)
-  └── p04_material_world <- [w0_symbol_3x2, w0_palette_3x2, p01_cover]        (Master CMF & Kelvin World)
+Wave 1 — TREE FAN-OUT ON MASTER DNA (K = 3 sibling hypotheses per keystone anchor)
+  ├── p01_cover--{v1_split, v2_monolith, v3_poster}         ──┐
+  │     └─► Agent read_file tournament → CROSSOVER/MUTATE     ├─► PROMOTE winner (e.g. @p01_cover--r2_merge)
+  │         p01_cover--r2_merge <- [w0_*, @v1, @v2]         ──┘
+  ├── p02_index_grid--{v1_carbon_left, v2_swiss_column}     ──► PROMOTE winner (@p02_index_grid--v1)
+  └── p04_material--{v1_curtain_wall, v2_macro_cnc, v3_sun} ──► PROMOTE winner (@p04_material--r2)
+        │  (Losing siblings quarantined in _private_exploration/ — ¥0 cached rerun via --resume)
+        ▼
+Wave 2 — CORE CONSTITUTION (1–2 branches on structural spreads; 2–3 on Color / Sub-Brand / Type Hero spreads)
+  ├── p03..p08           <- [w0_*, @p01_winner, @p02_winner]
+  ├── p09_color--{v1,v2} <- [w0_palette_3x2, @p02_winner, @p04_winner]  ──► PROMOTE winner
+  └── p10_type--{v1,v2}  <- [w0_wordmark_3x2, @p02_winner, @p09_winner]  ──► PROMOTE winner
         │
         ▼
-Wave 2 (w2_core_constitution — Philosophy, Verbal, Blueprint, Wordmarks, Polarity, Color, Type, Grid)
-  ├── p03..p08           <- [w0_*, p02_index_grid, p01_cover]
-  ├── p09_color_system   <- [w0_palette_3x2, p02_index_grid, p04_material_world]
-  ├── p10_typography     <- [w0_wordmark_3x2, p02_index_grid, p09_color_system]
-  └── p11_layout_grammar <- [p01_cover, p02_index_grid, p09_color_system, p10_typography]
+Wave 3 — EXPRESSION & DIGITAL HEROES (K = 2–3 branches on flagship Auxiliary Graphics, Console UI & Sculpture/IP)
+  ├── p11_aux--{v1_phase, v2_lattice, v3_wave}  ──► PROMOTE / CROSSOVER winner
+  ├── p12_icons                                 <- [w0_symbol_3x2, @p06_winner, @p10_winner]
+  ├── p13_ui--{v1_dark_rail, v2_split_canvas}   ──► PROMOTE winner
+  └── p14..p15--{v1, v2, v3} (Mobile + Kinetic/Sculpture Hero branches) ──► PROMOTE winners
         │
         ▼
-Wave 3 (w3_expression_digital — Auxiliary Graphics, Icons, Release Cards, Console UI, Workspace, Mobile, Motion)
-  ├── p12_aux_graphics   <- [w0_symbol_3x2, p06_blueprint, p09_color_system, p11_layout_grammar]
-  ├── p13_icon_system    <- [w0_symbol_3x2, p06_blueprint, p10_typography, p02_index_grid]
-  ├── p14_release_cards  <- [w0_symbol_3x2, w0_wordmark_3x2, p11_layout_grammar, p12_aux_graphics, p10_typography]
-  ├── p15_console_ui     <- [w0_symbol_3x2, w0_wordmark_3x2, p09_color_system, p10_typography, p13_icon_system]
-  └── p16..p18           <- [p15_console_ui, p04_material_world, p02_index_grid, ...]
-        │
-        ▼
-Wave 4 (w4_physical_spatial — Hardware CMF, Print/Monograph, Onboarding, Summit, HQ Spatial, Keynote & Colophon)
-  └── p19..p24           <- 4–6 parent synthesis across [w0_*, p01, p02, p04, p12, p14, p19]
+Wave 4 — PHYSICAL, HARDWARE & SPATIAL HEROES (K = 2–3 camera/lighting/material branches on every flagship scene)
+  └── p16..p20--{v1_macro, v2_three_quarter, v3_architectural} ──► Agent tournament + R2 crossover ──► PROMOTE top 20–24 spreads to Stage B!
 ```
 
-#### Staged Execution & Selective Rerun Commands
+#### The Four-Operator Agent DAG Loop (How the Agent Actively Drives the Tree)
+
+At each wave boundary, execute this concrete **4-operator evolutionary loop**:
+
+1. **`BRANCH` (Divergent Fan-Out at Keystone Nodes):**
+   Never gamble a keystone spread (`p01_cover`, `p04_material_world`, `p11_auxiliary_graphics`, `p13_console_ui`, `p15_sculpture_or_ip`, `p16_hardware_cmf`, `p19_hq_spatial`, `p20_keynote`) on a single draw. Author `variants:` (`K = 2–3`, or `K = 3–4` for cover/material roots) that vary **one meaningful structural axis** per sibling (e.g., split ratio, camera focal length, lighting direction, material surface, or spatial framing — never redundant cosmetic synonyms).
+2. **`EVALUATE` (Multimodal Pairwise Tournament Critique):**
+   Run `--stage <wave_r1> --resume --execute`, inspect `contact_sheet.png` AND full-resolution candidates via `read_file`, and score siblings **head-to-head** against the brand's register, mark geometry fidelity, and compositional poise. Record concise private decisions in `_private_exploration/dag_tournament_log.md` (NEVER surfaced in client deliverables).
+3. **`CROSSOVER / MUTATE` (Dynamic Depth-2 / Depth-3 DAG Expansion):**
+   When Branch A nails lighting/material truth while Branch B nails framing/geometry (or when every Round-1 sibling scores `< 92/100`), **dynamically append Depth-2 crossover children** to the DAG YAML (or `variants:` in `brand-image-spec.json`) referencing BOTH winning parents with orthogonal roles (`Reference 1` = canonical mark, `Reference 2` = Branch A lighting/material, `Reference 3` = Branch B framing/proportions), then run ONLY the new wave via `--stage <wave_r2> --resume --execute` (`--resume` keeps all Round-1 nodes cached at ¥0!).
+4. **`PROMOTE & PRUNE` (Clean Winner Binding):**
+   Set `promotedVariant: "<winner_id>"` in `brand-image-spec.json` (or bind downstream `refs:` directly to `@<winner_task_id>`). Downstream waves inherit ONLY the promoted winner; losing siblings stay quarantined in `_private_exploration/` and are never handed to Stage B or `deliverables_package/`.
+
+#### Staged Tree Execution & Dynamic Expansion Commands
 
 Execute wave-by-wave via `scripts/run_brand_image_dag.py` (which forwards directly to `generate-image`):
 
 ```bash
-# 1. Free dry-run validation (checks acyclic graph, task count, and estimated cost)
-python3 scripts/run_brand_image_dag.py --dag-file brand-pages-ref-dag.yaml --output-dir ref_pages
+# 1. Free dry-run validation (checks acyclic tree, branchGroups, task count, and estimated cost)
+python3 scripts/run_brand_image_dag.py --dag-file brand-pages-ref-dag.yaml --output-dir _private_exploration/ref_pages
 
-# 2. Render Wave 0 (¥0 local 3:2 anchors) + Wave 1 Master DNA spreads, then inspect with read_file!
-python3 scripts/run_brand_image_dag.py --dag-file brand-pages-ref-dag.yaml --output-dir ref_pages \
-  --stage w1_master_dna --resume --execute
+# 2. Round 1 Fan-Out on Wave 1 Master DNA branches -> inspect all siblings via read_file!
+python3 scripts/run_brand_image_dag.py --dag-file brand-pages-ref-dag.yaml --output-dir _private_exploration/ref_pages \
+  --stage w1_master_dna_r1 --resume --execute
 
-# 3. Advance wave-by-wave after visual QA (--resume caches upstream waves at ¥0)
-python3 scripts/run_brand_image_dag.py --dag-file brand-pages-ref-dag.yaml --output-dir ref_pages \
+# 3. Append Depth-2 crossover/refinement children (w1_master_dna_r2) based on visual critique & run (--resume caches R1 at ¥0!)
+python3 scripts/run_brand_image_dag.py --dag-file brand-pages-ref-dag.yaml --output-dir _private_exploration/ref_pages \
+  --stage w1_master_dna_r2 --resume --execute
+
+# 4. Promote Wave-1 winners, then advance Waves 2 -> 3 -> 4 with selective branching & tournament pruning
+python3 scripts/run_brand_image_dag.py --dag-file brand-pages-ref-dag.yaml --output-dir _private_exploration/ref_pages \
   --stage w2_core_constitution --resume --execute
-python3 scripts/run_brand_image_dag.py --dag-file brand-pages-ref-dag.yaml --output-dir ref_pages \
+python3 scripts/run_brand_image_dag.py --dag-file brand-pages-ref-dag.yaml --output-dir _private_exploration/ref_pages \
   --stage w3_expression_digital --resume --execute
-python3 scripts/run_brand_image_dag.py --dag-file brand-pages-ref-dag.yaml --output-dir ref_pages \
+python3 scripts/run_brand_image_dag.py --dag-file brand-pages-ref-dag.yaml --output-dir _private_exploration/ref_pages \
   --stage w4_physical_spatial --resume --execute
 
-# 4. Surgically regenerate any single spread that drifted without touching accepted siblings
-python3 scripts/run_brand_image_dag.py --dag-file brand-pages-ref-dag.yaml --output-dir ref_pages \
-  --only p12_aux_graphics --execute
+# 5. Surgically branch or re-roll any single spread without disturbing accepted winners
+python3 scripts/run_brand_image_dag.py --dag-file brand-pages-ref-dag.yaml --output-dir _private_exploration/ref_pages \
+  --only p16_hardware--r2_crossover --resume --execute
 ```
 
 ---

@@ -116,6 +116,15 @@ tasks:
 Use one reference when only identity must remain fixed. Do not manufacture an
 anchor merely to satisfy a numeric parent-count rule.
 
+## Evolutionary Tree-Search & Dynamic DAG Loop (Best-of-Tree Selection)
+
+Do **not** treat the Image 2.6 DAG as a skinny one-shot straight line (`1 task per spread -> accept first draw`). Scale the DAG deliberately into a **branching evolutionary tree (`45–80+` nodes across 4–5 waves)** so the Agent's multimodal visual judgment actively shapes the graph between waves:
+
+1. **Branch at every Keystone Node (`variants:`):** Fan out `K = 3` (or `2–4`) structurally distinct hypotheses at high-leverage nodes — mark & wordmark roots, cover & editorial DNA (`p01`/`p02`), master CMF/lighting world (`p04`), expression engines (`p11`), flagship UI/IP/sculpture (`p13`/`p15`), hardware CMF (`p16`), and spatial/keynote hero plates (`p19`/`p20`).
+2. **Pairwise Multimodal Tournament (`read_file`):** Inspect sibling branches side-by-side via `read_file` rather than judging a single candidate in isolation. Log concise selection rationale privately in `_private_exploration/dag_tournament_log.md` (never in client-facing deliverables).
+3. **Multi-Parent Crossover & Recursive Depth (`r1 → r2 → r3`):** When Branch A solves material/lighting while Branch B solves framing/proportion, dynamically expand the DAG with Depth-2 crossover children referencing BOTH branches (plus the canonical Wave-0 mark anchor) with explicit orthogonal role binding, and run only the new stage with `--resume` so cached parents cost ¥0.
+4. **Promote Winner & Quarantine Losers (`promotedVariant`):** In `compile_brand_image_dag.py --stage pages`, setting `variants:` without `promotedVariant` blocks downstream waves until the Agent visually chooses and promotes the winning branch (`promotedVariant: "<branch-id>"`). Keep all pruned branches quarantined in `_private_exploration/` so zero exploratory drafts ever enter Stage B or `deliverables_package/`.
+
 ## Node Acceptance and Selective Reruns
 
 Keep execution state outside the image engine in the production plan or asset

@@ -446,25 +446,13 @@ def compile_pages(
         )
 
     known_page_ids: dict[str, str] = {}
+    unpromoted_branched: set[str] = set()
     tasks: list[dict[str, Any]] = []
     default_ratio = spec.get("spreadRatio", "3:2")
 
-    for page in pages:
-        raw_id = slug(str(page["id"]))
-        task_id = raw_id if raw_id.startswith("p") else f"page-{raw_id}"
-        if task_id in known_page_ids.values() or raw_id in known_page_ids:
-            raise ValueError(f"duplicate referencePages id: {page['id']!r}")
-
-        wave = str(page.get("stage") or page.get("wave") or "w2_core_constitution")
-        ratio = str(page.get("ratio") or default_ratio)
-        model = str(page.get("model") or DEFAULT_MODEL)
-        requested_refs = page.get(
-            "references",
-            [key for key in ("symbol", "wordmark", "palette") if key in root_refs],
-        )
-        if not requested_refs:
-            raise ValueError(f"reference page {page['id']!r} requires at least one reference")
-
+    def resolve_refs(
+        page_label: str, requested_refs: list[Any]
+    ) -> tuple[list[str], list[str]]:
         refs: list[str] = []
         reference_roles: list[str] = []
         for idx, ref_entry in enumerate(requested_refs, start=1):
@@ -483,50 +471,163 @@ def compile_pages(
                 )
             else:
                 clean_key = slug(ref_key.lstrip("@"))
+                if clean_key in unpromoted_branched:
+                    raise ValueError(
+                        f"page {page_label!r} references branched parent {ref_key!r} which has no "
+                        "promotedVariant yet; visually inspect sibling branches via read_file, "
+                        "set promotedVariant on the parent (or reference an explicit branch id)"
+                    )
                 upstream_task_id = known_page_ids.get(clean_key)
                 if not upstream_task_id:
                     raise ValueError(
-                        f"page {page['id']!r} references unknown or forward page {ref_key!r}; "
-                        "order referencePages topologically across waves"
+                        f"page {page_label!r} references unknown or forward page {ref_key!r}; "
+                        "order referencePages and variants topologically across waves"
                     )
                 refs.append(f"@{upstream_task_id}")
                 role_desc = (
                     custom_role
                     or f"inherits editorial margin grid, folio rhythm, or world continuity from {upstream_task_id} without copying its text"
                 )
-                reference_roles.append(f"Reference {idx} (@{upstream_task_id}) {role_desc}.")
+                reference_roles.append(
+                    f"Reference {idx} (@{upstream_task_id}) {role_desc}."
+                )
+        return refs, reference_roles
 
-        flat_canvas_scene = (
-            f"Flat 2D edge-to-edge horizontal brand identity manual double-page spread ({ratio}), "
-            "pure 2D graphic design layout filling 100% of the frame across left and right pages "
-            "with a subtle 1px spine hairline at 50%; NOT a 3D book on a desk. "
-            f"Layout & visual rhythm: {page['layout']}"
+    for page in pages:
+        raw_id = slug(str(page["id"]))
+        task_id = raw_id if raw_id.startswith("p") else f"page-{raw_id}"
+        if task_id in known_page_ids.values() or raw_id in known_page_ids:
+            raise ValueError(f"duplicate referencePages id: {page['id']!r}")
+
+        wave = str(page.get("stage") or page.get("wave") or "w2_core_constitution")
+        ratio = str(page.get("ratio") or default_ratio)
+        model = str(page.get("model") or DEFAULT_MODEL)
+        base_requested_refs = page.get(
+            "references",
+            [key for key in ("symbol", "wordmark", "palette") if key in root_refs],
         )
-        prompt = prompt_contract(
-            task=f"Design flat-2D Brand VI Manual reference spread '{page['title']}' for {brand}.",
-            strategy=f"Brand philosophy: {philosophy}. Spread thesis: {page['thesis']}.",
-            invariants=[
-                *invariants,
-                "45–55% active architectural negative space, monumental display-to-caption scale contrast",
-            ],
-            reference_roles=reference_roles,
-            mechanism=page.get("mechanism", page["thesis"]),
-            scene=flat_canvas_scene,
-            negatives=negatives,
-        )
-        tasks.append(
-            task_record(
-                task_id=task_id,
-                ratio=ratio,
+        variants = page.get("variants")
+
+        if not variants:
+            if not base_requested_refs:
+                raise ValueError(
+                    f"reference page {page['id']!r} requires at least one reference"
+                )
+            refs, reference_roles = resolve_refs(str(page["id"]), base_requested_refs)
+            flat_canvas_scene = (
+                f"Flat 2D edge-to-edge horizontal brand identity manual double-page spread ({ratio}), "
+                "pure 2D graphic design layout filling 100% of the frame across left and right pages "
+                "with a subtle 1px spine hairline at 50%; NOT a 3D book on a desk. "
+                f"Layout & visual rhythm: {page['layout']}"
+            )
+            prompt = prompt_contract(
+                task=f"Design flat-2D Brand VI Manual reference spread '{page['title']}' for {brand}.",
+                strategy=f"Brand philosophy: {philosophy}. Spread thesis: {page['thesis']}.",
+                invariants=[
+                    *invariants,
+                    "45–55% active architectural negative space, monumental display-to-caption scale contrast",
+                ],
+                reference_roles=reference_roles,
+                mechanism=page.get("mechanism", page["thesis"]),
+                scene=flat_canvas_scene,
+                negatives=negatives,
+            )
+            tasks.append(
+                task_record(
+                    task_id=task_id,
+                    ratio=ratio,
+                    prompt=prompt,
+                    refs=refs,
+                    asset_class=page.get("assetClass", "reference-spread"),
+                    stage=wave,
+                    model=model,
+                )
+            )
+            known_page_ids[raw_id] = task_id
+            known_page_ids[task_id] = task_id
+            continue
+
+        if not isinstance(variants, list):
+            raise ValueError(f"page {page['id']!r}: variants must be an array")
+
+        branch_map: dict[str, str] = {}
+        for v_idx, variant in enumerate(variants, start=1):
+            if not isinstance(variant, dict):
+                raise ValueError(
+                    f"page {page['id']!r}: variants[{v_idx - 1}] must be an object"
+                )
+            raw_vid = slug(str(variant.get("id") or f"v{v_idx}"))
+            branch_task_id = f"{task_id}--{raw_vid}"
+            if branch_task_id in known_page_ids.values():
+                raise ValueError(f"duplicate branch task id: {branch_task_id!r}")
+            v_wave = str(variant.get("stage") or variant.get("wave") or wave)
+            v_ratio = str(variant.get("ratio") or ratio)
+            v_model = str(variant.get("model") or model)
+            v_requested_refs = variant.get("references", base_requested_refs)
+            if not v_requested_refs:
+                raise ValueError(
+                    f"branch {branch_task_id!r} requires at least one reference"
+                )
+            refs, reference_roles = resolve_refs(branch_task_id, v_requested_refs)
+            v_layout = str(variant.get("layout") or page["layout"])
+            v_thesis = str(variant.get("thesis") or page["thesis"])
+            v_mechanism = str(
+                variant.get("mechanism") or page.get("mechanism") or v_thesis
+            )
+            flat_canvas_scene = (
+                f"Flat 2D edge-to-edge horizontal brand identity manual double-page spread ({v_ratio}), "
+                "pure 2D graphic design layout filling 100% of the frame across left and right pages "
+                "with a subtle 1px spine hairline at 50%; NOT a 3D book on a desk. "
+                f"Layout & visual rhythm: {v_layout}"
+            )
+            prompt = prompt_contract(
+                task=(
+                    f"Design flat-2D Brand VI Manual reference spread '{page['title']}' "
+                    f"(tree branch '{raw_vid}') for {brand}."
+                ),
+                strategy=f"Brand philosophy: {philosophy}. Spread thesis: {v_thesis}.",
+                invariants=[
+                    *invariants,
+                    "45–55% active architectural negative space, monumental display-to-caption scale contrast",
+                ],
+                reference_roles=reference_roles,
+                mechanism=v_mechanism,
+                scene=flat_canvas_scene,
+                negatives=negatives,
+            )
+            rec = task_record(
+                task_id=branch_task_id,
+                ratio=v_ratio,
                 prompt=prompt,
                 refs=refs,
-                asset_class=page.get("assetClass", "reference-spread"),
-                stage=wave,
-                model=model,
+                asset_class=str(
+                    variant.get("assetClass")
+                    or page.get("assetClass")
+                    or "reference-spread-branch"
+                ),
+                stage=v_wave,
+                model=v_model,
             )
-        )
-        known_page_ids[raw_id] = task_id
-        known_page_ids[task_id] = task_id
+            rec["branchGroup"] = task_id
+            rec["branchId"] = raw_vid
+            tasks.append(rec)
+            branch_map[raw_vid] = branch_task_id
+            known_page_ids[slug(branch_task_id)] = branch_task_id
+            known_page_ids[branch_task_id] = branch_task_id
+
+        promoted = page.get("promotedVariant")
+        if promoted is not None:
+            promoted_key = slug(str(promoted))
+            if promoted_key not in branch_map:
+                raise ValueError(
+                    f"page {page['id']!r}: promotedVariant {promoted!r} not in variants {sorted(branch_map)}"
+                )
+            winner_id = branch_map[promoted_key]
+            known_page_ids[raw_id] = winner_id
+            known_page_ids[task_id] = winner_id
+        else:
+            unpromoted_branched.add(raw_id)
+            unpromoted_branched.add(task_id)
 
     return tasks
 
@@ -572,17 +673,24 @@ def compilation_report(
     tasks: list[dict[str, Any]],
     dag_text: str | None = None,
 ) -> dict[str, Any]:
+    branch_groups: dict[str, list[str]] = {}
+    for task in tasks:
+        if bg := task.get("branchGroup"):
+            branch_groups.setdefault(str(bg), []).append(str(task["id"]))
     report = {
         "schemaVersion": 1,
         "stage": stage,
         "promptVersion": PROMPT_VERSION,
         "draft": any("TBD" in task["prompt"] for task in tasks),
         "taskCount": len(tasks),
+        "branchGroups": branch_groups,
         "tasks": [
             {
                 "id": task["id"],
                 "stage": task.get("stage"),
                 "assetClass": task.get("assetClass"),
+                "branchGroup": task.get("branchGroup"),
+                "branchId": task.get("branchId"),
                 "ratio": task["ratio"],
                 "refs": task.get("refs", []),
                 "promptHash": prompt_hash(task["prompt"]),

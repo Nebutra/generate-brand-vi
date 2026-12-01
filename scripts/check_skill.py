@@ -347,6 +347,103 @@ def main() -> int:
         assert 'model: "gpt-image-2.6-sunburst"' in pages_yaml_text
         assert "NOT a 3D book on a desk" in pages_yaml_text
 
+        # Verify Evolutionary Tree-Search DAG branching, crossover, and promotedVariant gate
+        tree_spec = {
+            "schemaVersion": 1,
+            "brand": "SmokeBrand",
+            "philosophy": "Deterministic modular clarity",
+            "invariants": ["exact 45-degree dual-ring XOR cutout"],
+            "negativeConstraints": ["no Songti or serif"],
+            "referencePages": [
+                {
+                    "id": "p01-cover",
+                    "title": "Cover Spread",
+                    "stage": "w1_master_dna_r1",
+                    "thesis": "Split-polarity cover",
+                    "layout": "50/50 brand split",
+                    "references": ["symbol", "wordmark", "palette"],
+                    "variants": [
+                        {"id": "v1-cobalt", "mechanism": "50/50 cobalt left and pure white right"},
+                        {"id": "v2-carbon", "mechanism": "asymmetric 38/62 deep carbon monolith"},
+                        {
+                            "id": "r2-crossover",
+                            "stage": "w1_master_dna_r2",
+                            "mechanism": "merge v1 cobalt authority with v2 monumental scale",
+                            "references": [
+                                {"ref": "symbol", "role": "locks exact symbol silhouette"},
+                                {"ref": "@p01-cover--v1-cobalt", "role": "supplies pigment calibration"},
+                                {"ref": "@p01-cover--v2-carbon", "role": "supplies typographic rhythm"},
+                            ],
+                        },
+                    ],
+                },
+                {
+                    "id": "p02-index-grid",
+                    "title": "Master Editorial Grid",
+                    "stage": "w2_core_constitution",
+                    "thesis": "12-column Swiss index",
+                    "layout": "dark left, white hairline index right",
+                    "references": ["@p01-cover", "symbol", "palette"],
+                },
+            ],
+        }
+        tree_spec_path = root / "tree-spec.json"
+        tree_spec_path.write_text(json.dumps(tree_spec), encoding="utf-8")
+        tree_dag_path = root / "brand-tree-dag.yaml"
+        # 1. Without promotedVariant, downstream @p01-cover binding must fail (tournament gate)
+        unpromoted_res = run(
+            "scripts/compile_brand_image_dag.py",
+            "--spec",
+            str(tree_spec_path),
+            "--stage",
+            "pages",
+            "--approved-symbol",
+            "approved/w0_symbol_3x2.png",
+            "--approved-wordmark",
+            "approved/w0_wordmark_3x2.png",
+            "--palette-anchor",
+            "approved/w0_palette_3x2.png",
+            "--output",
+            str(tree_dag_path),
+            expect=1,
+        )
+        assert "promotedVariant" in unpromoted_res.stderr
+        # 2. After Agent visual tournament review promotes r2-crossover, downstream binds cleanly
+        tree_spec["referencePages"][0]["promotedVariant"] = "r2-crossover"
+        tree_spec_path.write_text(json.dumps(tree_spec), encoding="utf-8")
+        run(
+            "scripts/compile_brand_image_dag.py",
+            "--spec",
+            str(tree_spec_path),
+            "--stage",
+            "pages",
+            "--approved-symbol",
+            "approved/w0_symbol_3x2.png",
+            "--approved-wordmark",
+            "approved/w0_wordmark_3x2.png",
+            "--palette-anchor",
+            "approved/w0_palette_3x2.png",
+            "--output",
+            str(tree_dag_path),
+        )
+        tree_report = json.loads(
+            tree_dag_path.with_suffix(".report.json").read_text(encoding="utf-8")
+        )
+        assert tree_report["taskCount"] == 4
+        assert tree_report["branchGroups"]["p01-cover"] == [
+            "p01-cover--v1-cobalt",
+            "p01-cover--v2-carbon",
+            "p01-cover--r2-crossover",
+        ]
+        crossover_task = tree_report["tasks"][2]
+        assert crossover_task["refs"] == [
+            "approved/w0_symbol_3x2.png",
+            "@p01-cover--v1-cobalt",
+            "@p01-cover--v2-carbon",
+        ]
+        downstream_task = tree_report["tasks"][3]
+        assert downstream_task["refs"][0] == "@p01-cover--r2-crossover"
+
         # Verify native v3 DAG draft-placeholder guard in run_brand_image_dag.py
         native_draft_dag = root / "native-draft.yaml"
         native_draft_dag.write_text("tasks:\n  - id: a\n    prompt: TBD\n", encoding="utf-8")
