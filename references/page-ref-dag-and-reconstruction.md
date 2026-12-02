@@ -32,12 +32,14 @@ During Stage A, **do not write Brand Manual HTML/CSS layout code.** Concentrate 
    Include every module genuinely coupled to the brand's core across **L0 Strategy & Verbal**, **L1 Core Visual Constitution** (Symbol, Wordmark, Color Ratios + WCAG, Typography Scale, Layout Programme), **L2 Expression Engines** (Dual Auxiliary Graphic Motifs, Technical Iconography, Photography/CMF Direction, Motion Physics), and **L3–L4 Real-World Touchpoints** (Digital Product UI + Tokens, Release/Social Cards, Desktop/Mobile Context, Industrial Hardware CMF, Print Stationery & Monographs, Onboarding/Carry, Summit/Event Collateral, HQ Spatial & Wayfinding, Keynote Stage, Production Colophon).
 2. **One Coherent Thesis Per Double-Page Spread:**
    Design an authentic 20–30+ spread sequence where each `3:2` (or `16:9`) double-page spread carries **one clear visual proposition** with `45%–55%` active negative space.
-3. **Alternate Five Editorial Spread Tempos (Never Repeat One Template):**
-   - *Split-Polarity Contrast Spread* (e.g., 42/58 or 50/50 dark/light division);
-   - *Swiss Engineering Blueprint Spread* (drafting hairlines, clearspace `2x`, optical scale ladder, 4×4 icon grid);
-   - *Monumental Typographic / Color Field Spread* (oversized display specimen, edge-to-edge Albers/Vignelli color columns);
-   - *Native Product UI / Digital Ecosystem Spread* (full-bleed product interface + token rail, social/poster showcase);
-   - *Asymmetric Edge-Bleed Photography + Spec Spread* (60–72% art-directed studio/architectural photo paired with a calm editorial column or bar).
+3. **Alternate At Least Six Distinct Editorial Spread Archetypes (Zero Repeated Page Chrome!):**
+   Read `references/paradigm-polymorphism-and-spread-choreography.md`. **NEVER** bolt the identical `top header bar + 50/50 split + bottom footer bar + 5-swatch strip` onto every consecutive spread. Deliberately choreograph across **6 distinct spatial archetypes**:
+   - *100% Continuous Panoramic Bleed* (single hero photograph or artwork crossing the center spine edge-to-edge with ZERO box header/footer chrome);
+   - *Full-Bleed Chromatic Immersion Chapter Breaker* (entire spread flooded in brand signal color or dark cinema field with one sculptural mark or conviction);
+   - *Gutter-Crossing Asymmetric Split (`72/28` or `30/70`)* (breaking mechanical 50/50 spine symmetry);
+   - *Modular Triptych / Poster Wall / 16:9 Launch Film Storyboard / Social Feed Grid*;
+   - *Monumental Quiet Manifesto (`65%+` pure negative space, zero tables)*;
+   - *Precision Engineering / Blueprint / Token Matrix* (reserved strictly for technical governance spreads — never stamped onto narrative or photography spreads!).
 4. **Zero Performative Meta-Pages & Zero Draft Leakage:**
    Never include rejected exploration candidates, internal pipeline/DAG telemetry labels, or performative "Ablation Proof / Anti-Blanding Audit" chapters inside the book.
 
@@ -62,8 +64,8 @@ Use `gpt-image-2.6-sunburst` as the default model for precision editorial grids,
    Place exact short Chinese/English display headlines, chapter numbers, and key callout metrics inside quotes (`"02"`, `"视觉系统总览 · INDEX"`, `"1.42 ms"`). Keep body copy concise (2–3 calm lines, never dense walls of tiny paragraphs), because Stage B replaces body/spec text with crisp selectable typography.
 5. **Anti-Seesaw Subject-Native Register Lock:**
    Encode all 5 register axes from `references/aesthetic-art-direction.md` directly inside shared `blocks:` (typography skeleton, chromatic temperature + singular signal accent ratio, Kelvin lighting, material vocabulary, layout grammar) and ban opposite-category tropes in `blocks.negatives`.
-6. **Single-Story Clarity on Physical/Spatial Spreads:**
-   Even when a Wave-4 node references 5–6 upstream parents, stage **1–2 cohesive hero artifacts** with prime-lens optical realism (`50mm/85mm`), never a crowded 7-item tabletop dump.
+6. **Single-Story Clarity & Fast Lightweight-Ref Multipart Hygiene:**
+   Even when a Wave-4 node inherits multi-hop lineage, stage **1–2 cohesive hero artifacts** with prime-lens optical realism (`50mm/85mm`) — never a crowded 7-item tabletop dump. For fast, high-reliability DAG execution on multipart edit gateways, keep downstream ref images lightweight (`<= 1200px` JPEG ref copies ~`50–200 KB` instead of multi-MB uncompressed PNGs), cap `refs:` to **2–3 orthogonal parents** per node (e.g., canonical symbol + promoted Wave-1 cover/material anchor), and pair bounded per-request timeouts (`60–75s`) with `--resume` retry passes so multi-wave trees finish cleanly in minutes without stalling on slow upstream slots.
 
 ### Pillar 3 · Agent-in-the-Loop Evolutionary Tree-Search DAG Topology (`Expand → Compare → Crossover → Promote`)
 
@@ -159,9 +161,9 @@ Once all `image 2.6` reference spreads (`p01..pN`) pass full-resolution visual Q
    - **Typographic Scale & Contrast:** Exact hierarchy between monumental display numerals/titles, tracked monospace kickers, concise 2–3 line prose blocks, tabular spec rows, and bottom `P.01 / P.02` folios.
    - **Diagram & Vector Anatomy:** Exact drafting callouts (`45°` axis, `2x` clearspace frame, Bezier easing plot, 4×4 24px icon grid, color proportion bars).
 2. **Asset Layer Separation (Vectors + Crisp Type + Clean Photographic Plates):**
-   - **Identity Marks & Diagrams:** Always inject the **true canonical `.svg` paths** (`fill-rule="evenodd"`, bespoke wordmark vectors, crisp inline SVG drafting lines/icons) — never crop low-res rasterized logos out of a spread image.
-   - **Typography & Copy:** Render all Chinese/English headlines, body copy, token names, hex codes, and folios as **real selectable DOM/PDF typography** calibrated to the exact visual weight, tracking, and placement seen in the `image 2.6` reference spread.
-   - **Photographic & Material Regions:** For photographic halves/plates (e.g., `p04` concrete & CNC aluminum, `p16` workspace, `p19` hardware node, `p20` stationery/monograph, `p22` summit pass, `p23` HQ lobby), either crop the clean text-free photographic region at full resolution OR generate a dedicated full-resolution text-free photographic plate referenced from that spread (`--ref ref_pages/p19_compute_hardware_cmf.png`) so embedded photography has maximum pixel density and zero baked-in caption artifacts.
+   - **Identity Marks & Diagrams (Inline SVG Gradient Deduplication):** Always inject the **true canonical `.svg` paths** (`fill-rule="evenodd"`, bespoke wordmark vectors, crisp inline SVG drafting lines/icons) — never crop low-res rasterized logos out of a spread image. When embedding an inline SVG containing `<linearGradient id="...">` multiple times inside a single multi-page HTML-to-PDF document, **deduplicate gradient IDs per instance** (`grad_1`, `grad_2`, …) so Chromium PDF never drops gradient fills on later spreads.
+   - **Typography, Copy & Third-Party Sanitization:** Render all Chinese/English headlines, body copy, token names, hex codes, and folios as **real selectable DOM/PDF typography** calibrated to the exact visual weight, tracking, and placement seen in the `image 2.6` reference spread. **Sanitize 100% of third-party reference brand/studio names** inherited from Stage-A art-direction prompts (never let *"Cursor / Linear / Ramp / Pentagram / Teenage Engineering"* leak into client subtitles, PDF footers, Brand Hub HTML, or `design-tokens.json` `$description` strings!).
+   - **Photographic & Material Regions (Contact-Sheet Edge Audit):** For photographic halves/plates, either crop the clean text-free photographic region at full resolution OR generate a dedicated text-free photographic plate referenced from that spread. **Build and visually inspect a contact sheet of ALL harvested photo crops via `read_file` BEFORE compiling the PDF** to catch any stray 8px text/sky/header edge fragments.
 3. **Side-by-Side Parity Audit (Reference Image vs. Reconstructed PDF Page):**
    - Render the structured book to PDF (`generate_image.render.render_html_to_pdf`) and rasterize every PDF page (`pdftoppm -png -r 120`).
    - Visually compare (`read_file`) the reconstructed PDF pages against the `image 2.6` reference spreads:

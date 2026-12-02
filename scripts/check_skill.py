@@ -65,8 +65,10 @@ def main() -> int:
 
     skill_md_text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
     assert "references/benchmark-portfolio-knowhow.md" in skill_md_text
+    assert "references/paradigm-polymorphism-and-spread-choreography.md" in skill_md_text
     assert "scripts/audit_benchmark_quality.py" in skill_md_text
     assert (ROOT / "references/benchmark-portfolio-knowhow.md").is_file()
+    assert (ROOT / "references/paradigm-polymorphism-and-spread-choreography.md").is_file()
 
     run("scripts/validate_brand_asset_manifest.py", "--self-test")
     run("scripts/audit_benchmark_quality.py", "--self-test")

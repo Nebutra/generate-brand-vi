@@ -5,7 +5,7 @@
 
 ---
 
-## 1. The Six Root Failure Modes That Destroy Quality (HARD BAN)
+## 1. The Seven Root Failure Modes That Destroy Quality (HARD BAN)
 
 | # | Fatal Anti-Pattern (INSTANT FAILURE) | Why It Looks Amateur | Mandatory Top-Agency Standard |
 | :-: | :--- | :--- | :--- |
@@ -14,49 +14,30 @@
 | **3** | **Mismatched CJK/Latin Wordmarks or Raw OS System Fonts** | Typing `A2` wordmarks in `PingFang`/`Songti`/`Inter` (`<svg><text>`) looks unfinished; mixing pointy serif CJK hooks with sans-serif Latin looks incoherent; low-res `potrace` leaves staircase bumps. | Generate **structurally harmonized CJK + Latin bespoke letterforms** (e.g., pure architectural Geometric Hei paired with matching custom Neo-Grotesk for tech/enterprise; sculpted editorial Song/Serif for cultural/luxury), `4×` upscaled + smooth Gaussian pre-pass before Bezier tracing so curves are razor-smooth. |
 | **4** | **Forcing Corporate/Tech Titans Into a Toy-Mascot / Sticker-Pack Template** | Turning a global technology/cloud/AI masterbrand (like Tencent, Sony, OpenAI, Stripe) into a giant gamer-goggle toy penguin pitch deck with sticker packs destroys institutional gravitas. | **Calibrate Ecosystem Architecture to True Institutional Stature (§2):** Global tech/enterprise masterbrands lead with **Masterbrand + Sub-Brand Lockups**, **Parametric Auxiliary Graphics**, **16-Icon Optical Grid**, **Native Console & Mobile UI + DTCG Tokens**, **Motion Physics**, **Industrial/Architectural CMF**, **Executive Cotton Print**, and **Global HQ/Keynote Spatial Systems**. |
 | **5** | **Cropped Bezels, Smudge Patches (`heal_band`), or Draft Leakage** | Slicing off phone/monitor bezels with `object-fit: cover`, smudging text with rectangular pixel strips, or leaking rejected exploration boards screams amateur automation. | Match container aspect ratios to reference spreads, keep text-free clean photography plates, verify every reconstructed PDF spread side-by-side against its `image 2.6` blueprint via `read_file`, and pass `scripts/audit_benchmark_quality.py`. |
-| **6** | **Leaking Internal DO-NOT Rules, Banned Buzzword Lists, or Pipeline Paths Into Client Copy** | Splashing red-strikethrough *"FORBIDDEN HYPE VOCABULARY / 禁用浮夸营销词"*, defensive anti-collision lectures (*"严禁回流"*), or internal folder names (`deliverables_package/`) onto a client's Brand Manual exposes AI prompt-constraint mechanics instead of editorial craft. | **100% Affirmative Institutional Voice:** Client-facing manuals present positive voice principles, calibrated usage specs, and real brand language; keep every negative prompt, anti-slop heuristic, and internal delivery path strictly off client-facing pages (enforced by `scripts/audit_benchmark_quality.py`). |
+| **6** | **Leaking Internal DO-NOT Rules, Third-Party Inspiration Names, or Pipeline Paths Into Client Copy** | Splashing red-strikethrough *"FORBIDDEN HYPE VOCABULARY / 禁用浮夸营销词"*, defensive anti-collision lectures (*"严禁回流"*), third-party reference brand names inherited from prompts (*"Cursor / Linear / Ramp / Pentagram"*), or internal folder names (`deliverables_package/`) onto a client's Brand Manual or `design-tokens.json` destroys institutional authenticity. | **100% Affirmative, Pure Client-Owned Voice:** Client-facing manuals, hubs, and DTCG tokens speak strictly in the client's own affirmative voice; strip every negative prompt, third-party benchmark name, and internal delivery path before Stage B export (enforced by `scripts/audit_benchmark_quality.py`). |
+| **7** | **Single-Paradigm Swiss Monochrome Lock-In & Repetitive Page Chrome (`范式固化`)** | Forcing every client into the identical *Archival Bone + 1px hairline + 50/50 split + 5-swatch footer strip* template — or repeating identical `header + 2-column + footer` boxes across 16 consecutive spreads while restricting content to dry spec sheets — makes diverse brands feel cookie-cutter. | **Paradigm Polymorphism + 6-Archetype Spread Choreography (`references/paradigm-polymorphism-and-spread-choreography.md`):** Conduct a live primary-source category audit first; pick a domain-native paradigm from the 6 agency paradigms; alternate ≥ 6 spatial archetypes (including 100% gutter-crossing panoramic bleeds with zero box chrome, full-bleed chromatic immersion breakers, `72/28` asymmetric splits, triptych/motion storyboards); and enrich beyond spec tables with web hero, photography grammar, launch film, packaging/unboxing, workwear/merch, social kit & keynote stage. |
 
 ---
 
-## 2. Stature-Calibrated Monograph & Ecosystem Architecture
+## 2. Paradigm-Polymorphic Monograph & Rich Ecosystem Architecture
 
-Never copy-paste one rigid 10-section HTML template across unrelated clients. Choose the monograph architecture native to the entity's stature and generate **all 20–24+ double-page spreads** via Stage A `image 2.6` Multi-Hop Ref-DAG:
+Never copy-paste one rigid Swiss monochrome hairline template across unrelated clients — and **never repeat identical `header + 50/50 + footer + 5-swatch` chrome on consecutive spreads.** Read `references/paradigm-polymorphism-and-spread-choreography.md` before designing Wave 1 to choose from **6 orthogonal agency paradigms** (*Swiss Instrument / Kinetic Chromatic Poster / Literary Editorial Magazine / Living Software & Web Flagship / Tactile Pop-Culture & Packaging / Neo-Brutalist Experimental*), alternate **≥ 6 distinct spatial spread archetypes** (including 100% gutter-crossing panoramic photography bleeds with zero box chrome and full-bleed chromatic immersion chapter breakers), and assemble **20–24+ spreads** mixing core governance with rich storytelling touchpoints:
 
-### Track 1 · Global Tech, AI, Cloud & Ecosystem Masterbrands *(Pentagram · Wolff Olins · PlusX · Linear · Braun Standard)*
-*Examples: Tencent, OpenAI, Anthropic, Stripe, Sony, SUSY, Enterprise & Frontier Infrastructure.*
-- **Tone & Geometry:** Monumental institutional calm, continuous optical ribbon/wave geometry, crisp architectural whites (`#FFFFFF` / `#F5F7FA`), deep carbon (`#0A0E17`), anodized aluminum silver, and ONE calibrated optical signal hue (e.g. `#0052FF` Cobalt or `#E83E17` Signal Vermilion). Zero gamer-toy clutter, zero SaaS card soup.
-- **20–24 Spread Monograph Sequence (`Stage A` → `Stage B`):**
-  1. `s01` Split-Polarity / Asymmetric Architectural Cover Spread
-  2. `s02` Brand Axiom & Swiss 12-Column Master Index Grid
-  3. `s03` `01` Brand Philosophy & Topological Diagram Spread
-  4. `s04` `5500K` Architectural Glass, Anodized Metal & Concrete Material World
-  5. `s05` Verbal Architecture & Polarity Manifesto Spread
-  6. `s06` `02` Master Symbol Geometric Construction (`R:r`, Axes, `2x` Clearspace, `512px→16px` Ladder)
-  7. `s07` Bespoke Harmonized CJK + Latin Wordmark Anatomy & Lockup Proportions
-  8. `s08` **Masterbrand & Ecosystem Sub-Brand Lockup Matrix** (e.g., Cloud, AI, Consumer, Developer, ESG sub-brands)
-  9. `s09` Full-Bleed `2×2` Albers Polarity Matrix & 4 Visual Stewardship Misuse Rules
-  10. `s10` `03` Chromatic Proportions (`65/20/12/3%`), Pigment Specs & WCAG AAA Matrix
-  11. `s11` `04` Monumental Bilingual Type Specimen Poster (`Aa 01`) & 4-Tier Tabular Scale
-  12. `s12` Editorial Grid & Asymmetric Split Layout Grammar
-  13. `s13` `05` Dual Parametric Auxiliary Graphic Engines (Wavefield / Horizon Grid)
-  14. `s14` `24px` Optical Grid Anatomy & 16 Custom Ecosystem Vector Icons
-  15. `s15` Digital Release Cards, Research/Benchmark Cards & Summit Posters
-  16. `s16` `06` Flagship Cloud / AI Console Native UI & W3C DTCG Semantic Token Rail
-  17. `s17` Real-World Architectural Workspace & 5K Display Context Plate
-  18. `s18` Mobile Product Experience & Squircle App Icon Family
-  19. `s19` Motion Identity Physics (4-Frame Optical Phase Sequence & Damped Bezier Curve) *(+ optional restrained industrial-design sculptural heritage object spread when heritage IP exists)*
-  20. `s20` `07` Industrial Hardware / Edge Compute CMF or Smart Architectural Object
-  21. `s21` 450gsm Cotton Blind-Deboss Painted-Edge Stationery & Clothbound Annual Monograph
-  22. `s22` CNC Anodized Employee Smart ID Badge, Woven Lanyard & Executive Onboarding Box
-  23. `s23` Global Headquarters Fair-Faced Concrete/Glass Atrium & Campus Wayfinding Monoliths
-  24. `s24` Global Ecosystem Keynote Widescreen Stage & Master Production Colophon
+### Track 1 · Frontier Tech, AI, Hardware & Enterprise Masterbrands *(Adaptable Across Paradigms A, D & F — Never Frozen to One Swiss Spec Sheet)*
+*Examples: Global Tech Platforms, Frontier AI Labs, Robotics/Hardware Infrastructure, Developer Tools.*
+- **Anti-Monotony Mix:** Combine precision construction/token/UI rigor with **full-bleed 100% panoramic architectural/hardware plates (zero box chrome)**, **full-bleed chromatic immersion chapter breakers**, **flagship marketing website & editorial content spreads** (distinct from internal dark IDE/console UI), **16:9 launch film & keynote stage storyboards**, **industrial unboxing / flight-case / ESD packaging**, **workwear & studio apparel capsules**, **social launch & changelog kits**, and **campus/factory spatial signage**.
+- **Core Constitutional + Storytelling Anchors (Compose Freely — Never Lock to One Order):**
+  - *Strategy & World:* Split-polarity or full-bleed panoramic cover, founder conviction manifesto (65%+ pure air), photography/lighting/lens art-direction grammar triptych, affirmative verbal identity.
+  - *Core Identity & Architecture:* Isometric/optical symbol blueprint + `512px→16px` scale, bespoke harmonized CJK/Latin wordmark anatomy, monolithic or sub-brand lockup architecture, proportional color & WCAG AAA matrix, monumental type specimen.
+  - *Expression & Living Digital:* Dual parametric/vernier/kinetic auxiliary graphics, bespoke 24px icon grid, **Flagship Marketing Web Hero & Editorial Covers**, **Native Product/Fleet/Console UI + W3C DTCG Token Rail**, motion easing & 16:9 launch film storyboard.
+  - *Tactile, Wearable, Launch & Spatial:* Industrial hardware CMF & macro finish specs, **anodized flight-case / molded-pulp packaging unboxing**, **heavyweight workwear / cap / tote / onboarding kit**, executive cotton deboss & clothbound monograph, **iconic highway/street OOH & social launch cards**, **headquarters/factory spatial wayfinding & live keynote stage**, sovereign closing colophon.
 
-### Track 2 · Youth Culture, Entertainment, Gaming & IP-First Consumer Brands *(Koto · Gentle Monster · Pop Mart MEGA Standard)*
-*Examples: Film/Animation Studios, Youth Social Apps, Designer Toys, Cultural Festivals.*
-- **When Volumetric Character IP (`b13`) Is Core:** Build MEGA 1000% designer-toy craft (`Hero RGBA` with two-pass exterior + interior-pocket studio-white keying verified on dark ground, `10-Pose Turnaround`, `3D Empty States`, `VIP Gift Box`, `Beveled Acrylic Collector Case`, `Kiss-Cut Stickers`, `Street OOH` & `Premiere Stage`) — **still designed spread-by-spread via `gpt-image-2.6` Page-First Ref-DAG** rather than bare HTML wireframe boxes.
+### Track 2 · Youth Culture, Consumer, Entertainment, Gaming & IP-First Brands *(Paradigms B & E — Collins · Koto · Studio Dumbar · Gentle Monster Standard)*
+*Examples: Consumer Apps, Beverage/Lifestyle, Film/Animation Studios, Youth Social, Designer Toys, Festivals.*
+- Lead with **bold full-bleed chromatic energy**, **edge-bleeding expressive/kinetic display typography**, **3-poster street walls**, **volumetric/2D character IP turnarounds & emotional states** (two-pass RGBA cutout verified on dark ground), **sculptural packaging unboxing**, **apparel/merch/sticker capsules**, **social motion feeds**, and **experiential pop-up retail spatial worlds** — all generated page-first via `gpt-image-2.6` Evolutionary Tree-Search DAG.
 
-### Track 3 · Luxury, Craft, Hospitality & Contemporary Publishing *(Aesop · Studio Frith · ICICLE · Tokyo TDC Standard)*
-- Lead with sculpted high-contrast serif/calligraphic wordmarks, mineral/cotton materiality, poetic `55%+` whitespace, tactile packaging vessels, editorial web/mobile lookbooks, and architectural limestone/timber spaces — generated page-first via `gpt-image-2.6`.
+### Track 3 · Luxury, Craft, Hospitality, Architecture & Contemporary Publishing *(Paradigm C — Gretel · Base Design · Aesop · Tokyo TDC Standard)*
+- Lead with **100% continuous gutter-crossing panoramic photography (zero header/footer box chrome)**, sculpted high-contrast serif/calligraphic wordmarks, mineral/cotton materiality, poetic `55%+` whitespace pauses, tactile packaging vessels & paper inserts, editorial web/mobile lookbooks, and architectural limestone/timber spaces — generated page-first via `gpt-image-2.6`.
 
 ---
 
