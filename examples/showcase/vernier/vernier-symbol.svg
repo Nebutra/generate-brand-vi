@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+  <defs>
+    <linearGradient id="copperBevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D46940"/>
+      <stop offset="55%" stop-color="#B8532F"/>
+      <stop offset="100%" stop-color="#9A4122"/>
+    </linearGradient>
+  </defs>
+  <path d="M 299 119 L 421 119 L 272 265 L 147 265 Z" fill="#43474D"/>
+  <path d="M 440 135 L 440 326 L 308 381 L 308 296 Z" fill="#32363C"/>
+  <path d="M 147 265 L 272 265 L 308 296 L 308 381 L 60 381 Z" fill="#0B0C0E"/>
+  <path d="M 421 119 L 440 135 L 308 296 L 272 265 Z" fill="url(#copperBevel)"/>
+</svg>

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "meta": {
+    "brand": "结疤马 SCARHORSE",
+    "organization": "Scarhorse Studios, Inc.",
+    "headquarters": "Los Angeles Arts District & Shanghai",
+    "system": "Scarhorse Visual Identity & Sonic Culture System",
+    "edition": "2026.1"
+  },
+  "color": {
+    "primary": {
+      "suture-vermilion": {
+        "$type": "color",
+        "$value": "#E83518",
+        "$description": "34% high-voltage mineral vermilion flood & healed scar signature"
+      },
+      "raw-asphalt": {
+        "$type": "color",
+        "$value": "#111010",
+        "$description": "32% dense ink black, stage darkness & rubber hardware chassis"
+      }
+    },
+    "surface": {
+      "poster-cream": {
+        "$type": "color",
+        "$value": "#F5EFE2",
+        "$description": "20% unbleached heavyweight cotton poster & zine stock"
+      }
+    },
+    "signal": {
+      "acid-sulfur": {
+        "$type": "color",
+        "$value": "#E9F23D",
+        "$description": "9% high-voltage kinetic highlight, thermal tape & chapter flood"
+      },
+      "cobalt-stamp": {
+        "$type": "color",
+        "$value": "#1E3BFF",
+        "$description": "5% risograph overprint & shipping stamp accent"
+      }
+    }
+  },
+  "typography": {
+    "family": {
+      "display": {
+        "$type": "fontFamily",
+        "$value": [
+          "Helvetica Neue",
+          "Arial Black",
+          "PingFang SC",
+          "sans-serif"
+        ]
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": [
+          "JetBrains Mono",
+          "SF Mono",
+          "Menlo",
+          "monospace"
+        ]
+      }
+    },
+    "scale": {
+      "poster": {
+        "$type": "dimension",
+        "$value": "120px"
+      },
+      "headline": {
+        "$type": "dimension",
+        "$value": "56px"
+      },
+      "subhead": {
+        "$type": "dimension",
+        "$value": "24px"
+      },
+      "body": {
+        "$type": "dimension",
+        "$value": "15px"
+      },
+      "stamp": {
+        "$type": "dimension",
+        "$value": "11px"
+      }
+    }
+  },
+  "motion": {
+    "easing-shear-snap": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.85,
+        0.0,
+        0.15,
+        1.0
+      ]
+    },
+    "duration-beat": {
+      "$type": "duration",
+      "$value": "220ms"
+    }
+  }
+}

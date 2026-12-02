@@ -11,11 +11,95 @@
 
 [![Agent Skill](https://img.shields.io/badge/agent%20skill-Claude%20Code%20%7C%20Codex-E4572E?style=flat-square)](#安装)
 [![Python](https://img.shields.io/badge/scripts-python%203%2C%20%E4%BB%85%E6%A0%87%E5%87%86%E5%BA%93-274690?style=flat-square)](scripts/)
+[![实测案例](https://img.shields.io/badge/%E5%AE%9E%E6%B5%8B%E6%A1%88%E4%BE%8B-2%20%E5%A5%97%E6%9E%81%E7%AB%AF%E5%8F%8D%E5%B7%AE%E5%93%81%E7%89%8C-B8532F?style=flat-square)](#-实测案例同一套-skill两个彻底反差的品牌世界)
 [![Dogfooded](https://img.shields.io/badge/%E5%93%81%E7%89%8C-%E7%94%B1%E5%AE%83%E8%87%AA%E5%B7%B1%E7%94%9F%E6%88%90-1A1917?style=flat-square)](#-证明本仓库的品牌就是这个-skill-自己生成的)
 
 [English](README.md) · **简体中文**
 
 </div>
+
+---
+
+## 🎨 实测案例：同一套 Skill，两个彻底反差的品牌世界
+
+真正通用的品牌 VI Skill 绝不会把所有企业套进同一套"极简模板"。下面两套风格完全正交的旗舰级品牌全案，均由**本仓库同一套 Skill**端到端跑出——涵盖一线品类调研、全路径 `<path>` 定制矢量标志与中英文字标、进化式树搜索 Image 2.6 Ref-DAG、16 跨页（`300×200mm`）矢量 PDF 手册、Behance 级案例长图、交互式 HTML Brand Hub、动态 GIF 与 SHA-256 校验 Manifest。
+
+<table>
+  <thead>
+    <tr>
+      <th width="50%">
+        <a href="examples/showcase/vernier/README.md"><b>Vernier</b></a><br />
+        <sub>范式 A · 瑞士工业精密仪器与机器人硬件<br /><code>#F4F2ED</code> 典藏骨白 · <code>#0B0C0E</code> 哑光碳黑 · <code>3% #B8532F</code> 锻造铜</sub>
+      </th>
+      <th width="50%">
+        <a href="examples/showcase/scarhorse/README.md"><b>结疤马 SCARHORSE</b></a><br />
+        <sub>范式 B × E · 动效高饱和海报、实体硬件、工装服饰与音乐现场<br /><code>#E83518</code> 缝合朱红 · <code>#111010</code> 沥青黑 · <code>#E9F23D</code> 酸性硫黄 · <code>#1E3BFF</code> 钴蓝</sub>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <a href="examples/showcase/vernier/README.md"><img src="examples/showcase/vernier/01-cover.jpg" alt="Vernier — 50/50 哑光碳黑 x 典藏骨白主封面" width="100%" /></a>
+        <br /><sub><b>封面 · 主权级 50/50 对切</b> — 空间棱面标志 + 紧排 Neo-Grotesk 定制字标。</sub>
+      </td>
+      <td>
+        <a href="examples/showcase/scarhorse/README.md"><img src="examples/showcase/scarhorse/01-cover.jpg" alt="结疤马 SCARHORSE — 全出血酸性硫黄 x 62° 裂切封面" width="100%" /></a>
+        <br /><sub><b>封面 · 全出血酸性硫黄与 62° 构造裂切</b> — 定制双语 <code>结疤马</code> / <code>SCARHORSE</code> 与奔马标志三向同角。</sub>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <a href="examples/showcase/vernier/README.md"><img src="examples/showcase/vernier/02-factory-cmf.jpg" alt="Vernier — El Segundo 自治工厂与锻造铜材质世界" width="100%" /></a>
+        <br /><sub><b>材质世界 · 自治工厂与锻造铜 CMF</b> — 阳极氧化铝与机加工铜倒角实物摄影。</sub>
+      </td>
+      <td>
+        <a href="examples/showcase/scarhorse/README.md"><img src="examples/showcase/scarhorse/02-la-panorama.jpg" alt="结疤马 SCARHORSE — 100% 全出血 LA 艺术区 35mm 跨脊全景" width="100%" /></a>
+        <br /><sub><b>文化世界 · 100% 跨脊 35mm 纪实全景</b> — 零留白、零卡片边框，洛杉矶艺术区真实录音室瞬间。</sub>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <a href="examples/showcase/vernier/README.md"><img src="examples/showcase/vernier/04-fleet-os-ui.jpg" alt="Vernier Fleet OS 哑光碳黑运动学 IDE" width="100%" /></a>
+        <br /><sub><b>数字产品 · Vernier Fleet OS 工作台</b> — 高密度哑光碳黑遥测 IDE 与 W3C DTCG Token 联动。</sub>
+      </td>
+      <td>
+        <a href="examples/showcase/scarhorse/README.md"><img src="examples/showcase/scarhorse/06-web-stage.jpg" alt="结疤马 SCARHORSE — 72/28 旗舰官网舞台" width="100%" /></a>
+        <br /><sub><b>数字表面 · 72/28 非对称旗舰官网</b> — 海报驱动型编辑舞台与声景交互模块。</sub>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <a href="examples/showcase/vernier/README.md"><img src="examples/showcase/vernier/05-hardware-cmf.jpg" alt="Vernier Core 边缘计算硬件 CMF" width="100%" /></a>
+        <br /><sub><b>工业硬件 · Vernier Core 边缘计算主机</b> — 延续标志 1:6 锻造铜导热斜面的真实硬件 CMF。</sub>
+      </td>
+      <td>
+        <a href="examples/showcase/scarhorse/README.md"><img src="examples/showcase/scarhorse/08-pulp-unboxing.jpg" alt="结疤马 SCARHORSE — SH-01 口袋采样器与再生纸浆开箱" width="100%" /></a>
+        <br /><sub><b>硬件与包装 · SH-01 采样器与纸浆开箱</b> — 再生黑纸浆内托、防静电铝箔袋、封箱胶带与硫黄手册。</sub>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <a href="examples/showcase/vernier/README.md"><img src="examples/showcase/vernier/07-el-segundo-colophon.jpg" alt="Vernier — El Segundo 1201 号厂房导视与封底" width="100%" /></a>
+        <br /><sub><b>空间终章 · 工业建筑外立面导视</b> — 1201 号厂房标牌与主权碳黑版权页。</sub>
+      </td>
+      <td>
+        <a href="examples/showcase/scarhorse/README.md"><img src="examples/showcase/scarhorse/10-stage-colophon.jpg" alt="结疤马 SCARHORSE — 4 米高现场雕塑舞台图腾与封底" width="100%" /></a>
+        <br /><sub><b>空间终章 · 4 米高现场演出舞台图腾</b> — 洛杉矶地下音乐现场灯光装置与缝合朱红版权页。</sub>
+      </td>
+    </tr>
+    <tr>
+      <td align="center" bgcolor="#0B0C0E">
+        <a href="examples/showcase/vernier/README.md"><img src="examples/showcase/vernier/vernier-prism-kinetic.gif" alt="Vernier 标志棱面动效 GIF" height="96" /></a>
+        <br /><sub><b>→ <a href="examples/showcase/vernier/README.md">查看 Vernier 完整展示（7 张精选跨页 + SVG + Tokens）</a></b></sub>
+      </td>
+      <td align="center" bgcolor="#111010">
+        <a href="examples/showcase/scarhorse/README.md"><img src="examples/showcase/scarhorse/scarhorse-shear-kinetic.gif" alt="结疤马 62° 剪切锁定动效 GIF" height="96" /></a>
+        <br /><sub><b>→ <a href="examples/showcase/scarhorse/README.md">查看 结疤马 SCARHORSE 完整展示（10 张精选跨页 + SVG + Tokens）</a></b></sub>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
@@ -140,15 +224,15 @@ skill 会生成明确的外部专业交接说明，而不会冒充已经获得�
 
 ```mermaid
 graph TD
-    A[策略证据 + 五轴行业气质校准] --> B[90+ 候选池自主打磨标志与字标]
-    B --> C[标准 SVG 母版 + 目标画幅 Wave-0 不透明锚点]
-    C --> D[Image 2.6 页面优先多层 Ref-DAG<br/>Wave 1 母版基因页 -> Waves 2-4 全书跨页]
-    D --> E[多模态 read 逐页解析高审美参考页]
-    E --> F[结构化重建<br/>矢量级 PDF 手册 + Web Brand Hub + DTCG Tokens + 图标集]
-    F --> G[Manifest 对账 + 仓库集成 + 还原度视觉验收]
+    A[一线品类调研 + 范式多态路由<br/>6 大正交设计机构范式] --> B[90+ 候选池自主打磨标志与定制字标<br/>纯 &lt;path&gt; 标准 SVG 母版]
+    B --> C[目标画幅 Wave-0 不透明锚点 + 真实人物与世界观锁定]
+    C --> D[进化式树搜索 Image 2.6 Ref-DAG<br/>多分支视觉淘汰赛 · Waves 1-4]
+    D --> E[多模态 Vision-Read 逐页解析胜出参考页<br/>6+ 种反单调空间版式原型]
+    E --> F[结构化矢量重建<br/>300x200mm PDF + 案例长图 + Web Hub + DTCG Tokens + 动效 GIF]
+    F --> G[自动化标杆质量审计与 Manifest 对账]
 ```
 
-一致性是结构性的：探索先分支再收敛，下游只引用人工批准母版；编译报告冻结
+一致性是结构性的：探索先多分支竞争淘汰再收敛，下游只引用批准母版；编译报告冻结
 prompt hash 与引用列表。
 
 ## 仓库里有什么
@@ -157,12 +241,15 @@ prompt hash 与引用列表。
 SKILL.md                     # agent 加载的 skill 契约
 references/
   workflow.md                # 决策关卡，"水形"解读法
+  paradigm-polymorphism-and-spread-choreography.md # 6 大正交品牌范式与 6+ 种反单调跨页空间原型
+  benchmark-portfolio-knowhow.md # 旗舰案例库实战 Know-How 与结构化质量标准
   asset-taxonomy.md          # 产品消费的所有槽位及尺寸
   generation-dag.md          # 分支/关卡/anchor/选择性重跑模式
-  page-ref-dag-and-reconstruction.md # Image 2.6 页面优先 Ref-DAG -> Read 结构化重建
+  page-ref-dag-and-reconstruction.md # Image 2.6 树搜索 Ref-DAG、人物世界观跨页连贯性与结构化重建
   aesthetic-art-direction.md # 反跷跷板五轴行业气质校准与版式艺术指导
   logo-craft-and-aesthetics.md # 标志四大原型与 90+ 自主艺术总监循环
-  prompt-patterns.md         # prompt 架构 + 反 slop 约束
+  logo-skin-system.md        # 可控的节日/联名标志皮肤规范
+  prompt-patterns.md         # prompt 架构 + 反 slop 与禁写第三方品牌名护栏
   validation.md              # QA、集成、遗留清理检查
   production-contract.md     # 逐项完成与 gate 语义
   production-routing.json    # module 默认值 + item override
@@ -177,9 +264,13 @@ scripts/
   create_brand_vi_scaffold.py   # 中立的 approved/generated/processed 脚手架
   compile_brand_vi_scope.py     # 安全编译编辑后的逐项 scope
   compile_brand_image_dag.py    # 稳定 prompt 与引用编译器
+  run_brand_image_dag.py        # 衔接 generate-image v3 DAG 的分波执行器
+  audit_benchmark_quality.py    # 自动化 4 件套标杆质量与泄露审计门禁
   validate_brand_asset_manifest.py
   update_brand_asset_state.py   # 状态、checksum、计划同步、失效传播
+  check_skill.py                # 自动化 Skill 契约与回归校验脚本
 subskills/extend-wordmark-font/ # 从批准字标扩展 A-Z/a-z
+examples/showcase/           # 两套正交反差旗舰案例展示（Vernier 与 结疤马 SCARHORSE）
 resources/brand/             # 本仓库自己的 kit —— 活的示例
 ```
 

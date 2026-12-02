@@ -1,0 +1,100 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "meta": {
+    "brand": "Vernier",
+    "organization": "Vernier Systems, Inc.",
+    "headquarters": "San Francisco & El Segundo, California",
+    "system": "Vernier Visual Identity & Autonomous Systems Standards",
+    "edition": "2026.1"
+  },
+  "color": {
+    "surface": {
+      "archival-bone": {
+        "$type": "color",
+        "$value": "#F4F2ED",
+        "$description": "40% warm uncoated archival editorial canvas"
+      },
+      "matte-carbon": {
+        "$type": "color",
+        "$value": "#0B0C0E",
+        "$description": "38% primary machined carbon ink & dark surface (17.9:1 WCAG AAA on Bone)"
+      },
+      "machined-graphite": {
+        "$type": "color",
+        "$value": "#3E4247",
+        "$description": "12% secondary architectural surface & prism facet tone"
+      },
+      "brushed-steel": {
+        "$type": "color",
+        "$value": "#D8D4CC",
+        "$description": "7% 1px Swiss structural hairlines & hardware neutral"
+      }
+    },
+    "signal": {
+      "forged-copper": {
+        "$type": "color",
+        "$value": "#B8532F",
+        "$description": "3% aerospace forged-copper chamfer accent & active datum signal"
+      }
+    }
+  },
+  "typography": {
+    "family": {
+      "sans": {
+        "$type": "fontFamily",
+        "$value": [
+          "Helvetica Neue",
+          "Inter",
+          "-apple-system",
+          "sans-serif"
+        ]
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": [
+          "SF Mono",
+          "JetBrains Mono",
+          "Menlo",
+          "monospace"
+        ]
+      }
+    },
+    "scale": {
+      "display": {
+        "$type": "dimension",
+        "$value": "64px"
+      },
+      "h1": {
+        "$type": "dimension",
+        "$value": "38px"
+      },
+      "h2": {
+        "$type": "dimension",
+        "$value": "24px"
+      },
+      "body": {
+        "$type": "dimension",
+        "$value": "15px"
+      },
+      "telemetry": {
+        "$type": "dimension",
+        "$value": "11.5px"
+      }
+    }
+  },
+  "motion": {
+    "easing-precision-lock": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.16,
+        1.0,
+        0.3,
+        1.0
+      ]
+    },
+    "duration-standard": {
+      "$type": "duration",
+      "$value": "280ms"
+    }
+  }
+}

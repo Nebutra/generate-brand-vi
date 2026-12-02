@@ -11,11 +11,95 @@ One line of brand philosophy → VI rules → generation DAG → approved master
 
 [![Agent Skill](https://img.shields.io/badge/agent%20skill-Claude%20Code%20%7C%20Codex-E4572E?style=flat-square)](#install)
 [![Python](https://img.shields.io/badge/scripts-python%203%2C%20stdlib%20only-274690?style=flat-square)](scripts/)
+[![Showcases](https://img.shields.io/badge/showcases-2%20orthogonal%20kits-B8532F?style=flat-square)](#-showcase-one-skill-two-completely-orthogonal-brand-worlds)
 [![Dogfooded](https://img.shields.io/badge/branding-generated%20by%20itself-1A1917?style=flat-square)](#-proof-this-repos-brand-was-generated-by-this-skill)
 
 **English** · [简体中文](README.zh-CN.md)
 
 </div>
+
+---
+
+## 🎨 Showcase: One Skill, Two Completely Orthogonal Brand Worlds
+
+A real brand system skill cannot lock every company into one "minimalist template." Both flagship kits below were produced end-to-end by **this exact skill** — from live category research and bespoke `<path>`-only SVG marks/wordmarks to Evolutionary Tree-Search Image 2.6 Ref-DAGs, 16-spread (`300×200mm`) vector PDF books, Behance-grade case-study scrolls, interactive HTML Brand Hubs, kinetic motion GIFs, and SHA-256 verified manifests.
+
+<table>
+  <thead>
+    <tr>
+      <th width="50%">
+        <a href="examples/showcase/vernier/README.md"><b>Vernier</b></a><br />
+        <sub>Paradigm A · Swiss Industrial Precision &amp; Robotics Hardware<br /><code>#F4F2ED</code> Bone · <code>#0B0C0E</code> Carbon · <code>3% #B8532F</code> Forged Copper</sub>
+      </th>
+      <th width="50%">
+        <a href="examples/showcase/scarhorse/README.md"><b>结疤马 SCARHORSE</b></a><br />
+        <sub>Paradigm B × E · Kinetic Chromatic Poster, Hardware, Workwear &amp; Live Stage<br /><code>#E83518</code> Vermilion · <code>#111010</code> Asphalt · <code>#E9F23D</code> Sulfur · <code>#1E3BFF</code> Cobalt</sub>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <a href="examples/showcase/vernier/README.md"><img src="examples/showcase/vernier/01-cover.jpg" alt="Vernier — 50/50 Matte Carbon x Archival Bone Cover" width="100%" /></a>
+        <br /><sub><b>Cover · Sovereign 50/50 Split</b> — Spatial Facet Prism + tight Neo-Grotesk wordmark.</sub>
+      </td>
+      <td>
+        <a href="examples/showcase/scarhorse/README.md"><img src="examples/showcase/scarhorse/01-cover.jpg" alt="结疤马 SCARHORSE — Full-Bleed Acid Sulfur x 62° Shear Cover" width="100%" /></a>
+        <br /><sub><b>Cover · Full-Bleed Acid Sulfur &amp; 62° Shear</b> — Bilingual custom <code>结疤马</code> / <code>SCARHORSE</code> + striding horse.</sub>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <a href="examples/showcase/vernier/README.md"><img src="examples/showcase/vernier/02-factory-cmf.jpg" alt="Vernier — El Segundo Factory & Forged Copper Material World" width="100%" /></a>
+        <br /><sub><b>Material World · El Segundo Factory &amp; CMF</b> — Anodized aluminum + machined copper chamfer.</sub>
+      </td>
+      <td>
+        <a href="examples/showcase/scarhorse/README.md"><img src="examples/showcase/scarhorse/02-la-panorama.jpg" alt="结疤马 SCARHORSE — 100% Continuous LA Arts District 35mm Panorama" width="100%" /></a>
+        <br /><sub><b>Culture World · 100% Continuous 35mm Panorama</b> — Zero margins, zero box chrome, gutter-crossing live studio.</sub>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <a href="examples/showcase/vernier/README.md"><img src="examples/showcase/vernier/04-fleet-os-ui.jpg" alt="Vernier Fleet OS Matte Carbon IDE" width="100%" /></a>
+        <br /><sub><b>Digital Surface · Vernier Fleet OS IDE</b> — High-density Matte Carbon kinematics interface.</sub>
+      </td>
+      <td>
+        <a href="examples/showcase/scarhorse/README.md"><img src="examples/showcase/scarhorse/06-web-stage.jpg" alt="结疤马 SCARHORSE — 72/28 Flagship Web Stage" width="100%" /></a>
+        <br /><sub><b>Digital Surface · 72/28 Editorial Web Stage</b> — Poster-first kinetic launch web &amp; sonic modules.</sub>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <a href="examples/showcase/vernier/README.md"><img src="examples/showcase/vernier/05-hardware-cmf.jpg" alt="Vernier Core Edge Compute Hardware CMF" width="100%" /></a>
+        <br /><sub><b>Physical Object · Vernier Core Edge Hardware</b> — Thermal copper bevel echoing the mark geometry.</sub>
+      </td>
+      <td>
+        <a href="examples/showcase/scarhorse/README.md"><img src="examples/showcase/scarhorse/08-pulp-unboxing.jpg" alt="结疤马 SCARHORSE — SH-01 Pocket Sampler & Molded Pulp Unboxing" width="100%" /></a>
+        <br /><sub><b>Physical Object · SH-01 Sampler &amp; Pulp Unboxing</b> — Molded pulp tray, ESD foil, tape &amp; Acid Sulfur zine.</sub>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <a href="examples/showcase/vernier/README.md"><img src="examples/showcase/vernier/07-el-segundo-colophon.jpg" alt="Vernier — El Segundo Building 1201 Signage & Colophon" width="100%" /></a>
+        <br /><sub><b>Spatial Finale · Architectural Wayfinding</b> — Building 1201 facade &amp; Sovereign Carbon colophon.</sub>
+      </td>
+      <td>
+        <a href="examples/showcase/scarhorse/README.md"><img src="examples/showcase/scarhorse/10-stage-colophon.jpg" alt="结疤马 SCARHORSE — 4-Meter Live Stage Totem & Colophon" width="100%" /></a>
+        <br /><sub><b>Spatial Finale · 4m Concert Stage Totem</b> — Crimson live lighting, monumental silhouette &amp; vermilion colophon.</sub>
+      </td>
+    </tr>
+    <tr>
+      <td align="center" bgcolor="#0B0C0E">
+        <a href="examples/showcase/vernier/README.md"><img src="examples/showcase/vernier/vernier-prism-kinetic.gif" alt="Vernier kinetic prism lockup animation" height="96" /></a>
+        <br /><sub><b>→ <a href="examples/showcase/vernier/README.md">Explore Full Vernier Showcase (7 Spreads + SVGs + Tokens)</a></b></sub>
+      </td>
+      <td align="center" bgcolor="#111010">
+        <a href="examples/showcase/scarhorse/README.md"><img src="examples/showcase/scarhorse/scarhorse-shear-kinetic.gif" alt="Scarhorse 62-degree kinetic shear animation" height="96" /></a>
+        <br /><sub><b>→ <a href="examples/showcase/scarhorse/README.md">Explore Full 结疤马 SCARHORSE Showcase (10 Spreads + SVGs + Tokens)</a></b></sub>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
@@ -145,16 +229,16 @@ external-handoff brief instead of claiming professional approval.
 
 ```mermaid
 graph TD
-    A[Strategy evidence + 5-axis register] --> B[Autonomous 90+ Pool mark & wordmark]
-    B --> C[Canonical SVG + target-ratio Wave-0 anchors]
-    C --> D[Image 2.6 Page-First Multi-Hop Ref-DAG<br/>Wave 1 Master DNA -> Waves 2-4 Spreads]
-    D --> E[Multimodal read of approved reference spreads]
-    E --> F[Structured Reconstruction<br/>Vector PDF Manual + Web Hub + DTCG Tokens + Icons]
-    F --> G[Manifest + product consumption + visual parity QA]
+    A[Live Category Audit + Paradigm Polymorphism<br/>6 Orthogonal Agency Paradigms] --> B[Autonomous 90+ Pool Mark & Bespoke Wordmark<br/>Strict &lt;path&gt;-only Canonical SVGs]
+    B --> C[Target-Ratio Wave-0 Anchors + Living Cast DNA]
+    C --> D[Evolutionary Tree-Search Image 2.6 Ref-DAG<br/>Multi-Branch Tournaments · Waves 1-4]
+    D --> E[Multimodal Vision-Read of Approved Spreads<br/>Anti-Monotony 6+ Spatial Archetypes]
+    E --> F[Structured Vector Reconstruction<br/>300x200mm PDF + Scroll + Web Hub + DTCG Tokens + Motion GIF]
+    F --> G[Deterministic Benchmark Audit &amp; Manifest QA]
 ```
 
-Consistency is structural: exploration branches before convergence, then every
-downstream asset references a human-approved canonical master. Compilation
+Consistency is structural: exploration branches compete in visual tournaments before convergence, then every
+downstream asset references an approved canonical master. Compilation
 reports freeze prompt and reference hashes.
 
 ## What's inside
@@ -163,12 +247,15 @@ reports freeze prompt and reference hashes.
 SKILL.md                     # the skill contract agents load
 references/
   workflow.md                # decision gates, "water-shape" interpretation
+  paradigm-polymorphism-and-spread-choreography.md # 6 orthogonal agency paradigms & 6+ anti-monotony spread archetypes
+  benchmark-portfolio-knowhow.md # flagship portfolio benchmark patterns & structural QA targets
   asset-taxonomy.md          # every slot a product consumes, with sizes
   generation-dag.md          # branch/gate/anchor/selective-rerun DAG patterns
-  page-ref-dag-and-reconstruction.md # Image 2.6 Page-First Ref-DAG -> Read & Reconstruct
+  page-ref-dag-and-reconstruction.md # Image 2.6 Tree-Search Ref-DAG, Living Cast Continuity & Read-Reconstruct
   aesthetic-art-direction.md # anti-seesaw 5-axis register & editorial art direction
   logo-craft-and-aesthetics.md # anti-tangram mark archetypes & autonomous 90+ ECD loop
-  prompt-patterns.md         # prompt architecture + anti-slop constraints
+  logo-skin-system.md        # controlled seasonal/campaign mark skin architecture
+  prompt-patterns.md         # prompt architecture + anti-slop & zero-third-party-brand guardrails
   validation.md              # QA, integration, legacy-cleanup checks
   production-contract.md     # item-level completion and gate semantics
   production-routing.json    # module defaults + item overrides
@@ -183,9 +270,13 @@ scripts/
   create_brand_vi_scaffold.py   # neutral approved/generated/processed scaffold
   compile_brand_vi_scope.py     # safely compile edited item-level scope
   compile_brand_image_dag.py    # stable prompt + reference compiler
+  run_brand_image_dag.py        # wave runner delegating to generate-image v3 DAG
+  audit_benchmark_quality.py    # deterministic 4-piece benchmark & leak quality gate
   validate_brand_asset_manifest.py
   update_brand_asset_state.py   # state, checksum, plan sync, invalidation
+  check_skill.py                # automated contract & regression test suite
 subskills/extend-wordmark-font/ # wordmark-derived A-Z/a-z production workflow
+examples/showcase/           # orthogonal flagship case studies (Vernier & 结疤马 SCARHORSE)
 resources/brand/             # this repo's own kit — a live worked example
 ```
 
