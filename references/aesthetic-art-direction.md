@@ -52,12 +52,14 @@ Maintain an **impenetrable firewall** between internal evaluation criteria / eng
 3. **Hard Readability Floor (Ban Micro-Text Clutter):**
    - **Ban 8px–10px uppercase monospace soup** and boxed mini-KPI widgets bolted underneath photographs.
    - Maintain comfortable body legibility (**≥ 13–15pt** on A4/16:9 spreads; **≤ 3–4 calm lines per paragraph**). Use extreme **scale contrast** (monumental display headline vs. quiet sparse caption) instead of uniform tiny labels everywhere.
-4. **Rhythmic Pacing Across Spreads (Music, Not Spreadsheet):**
-   Never repeat the exact same *"Top Header + Bordered Box + 3 Bottom Cards + Footer"* slide skeleton across 30 consecutive pages. Deliberately alternate between **4 distinct spread tempos**:
-   - **Silent Full-Bleed Plate (0 words):** Edge-to-edge art-directed photograph or tactile macro detail — pure atmosphere and pause.
-   - **Typographic Breather Spread (65%+ empty space):** One bold brand statement, oversized chapter numeral, or single monumental graphic element.
-   - **Airy Specification Spread:** Clean single-rule blueprint (generous isolated swatch blocks, large geometric specimen, visual Do/Don't pairs) with zero visual clutter.
-   - **Asymmetric Editorial Spread:** One large bleed photograph paired cleanly with calm, restrained prose (never wrapped in nested grey cards/borders).
+4. **Rhythmic Pacing Across Spreads (Music, Not Spreadsheet — Zero Repeated Page Chrome):**
+   Never repeat the exact same *"Top Header + 50/50 Split + Bottom Footer + 5-Swatch Bar"* skeleton across consecutive pages. Follow `references/paradigm-polymorphism-and-spread-choreography.md` and alternate across **at least 6 distinct spatial spread archetypes**:
+   - **100% Continuous Panoramic Bleed (Zero Box Chrome):** Edge-to-edge photograph or graphic field crossing the center spine seamlessly with zero header/footer frame.
+   - **Full-Bleed Chromatic Immersion Chapter Breaker:** Entire 2-page spread flooded in the brand's primary pigment or dark cinema ground with one oversized mark or conviction.
+   - **Gutter-Crossing Asymmetric Split (`72/28` or `30/70`):** Breaking mechanical 50/50 symmetry so web heroes, hardware, or architecture dominate cleanly.
+   - **Modular Triptych / Poster Wall / 6-Frame `16:9` Launch Film Storyboard:** Multi-frame cultural & motion rhythm.
+   - **Monumental Quiet Manifesto (`65%+` pure negative space):** One giant founder conviction or sculptural object — zero tables.
+   - **Airy Precision Specification Plate:** Blueprints, color matrices, and token specs reserved strictly for technical governance spreads.
 5. **NEVER Double-Nest Rendered Screenshots OR Blindly Hand-Code Book Layouts From Scratch:** Putting a 1600×1000 UI/deck screenshot inside another bordered book page shrinks text into unreadable 5px ants, and coding 25–35 HTML/CSS pages blindly from an LLM's imagination produces stiff programmer-dashboard boxes. Always follow `references/page-ref-dag-and-reconstruction.md`: first generate flat-2D Brand Manual reference spreads via **`gpt-image-2.6` Multi-Hop Ref-DAG** (leveraging Image 2.6's superior editorial composition), then `read` each reference spread image to perform **structured vector/typographic reconstruction**.
 
 ---

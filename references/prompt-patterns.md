@@ -126,14 +126,14 @@ Row 2: 5 distinct expressive domain actions (<Action_6> .. <Action_10>) with cri
 
 ## Flat-2D Brand Manual Spread Prompt (`gpt-image-2.6` Page-First Ref-DAG)
 
-Use when generating reference pages/spreads for a Brand VI Manual (`references/page-ref-dag-and-reconstruction.md`). Always pre-pad Wave-0 canonical anchors to the exact spread aspect ratio (`1500×1000` opaque `#FFFFFF` for `3:2`) so `--ref` preserves landscape framing:
+Use when generating reference pages/spreads for a Brand VI Manual (`references/page-ref-dag-and-reconstruction.md` & `references/paradigm-polymorphism-and-spread-choreography.md`). Always pre-pad Wave-0 canonical anchors to the exact spread aspect ratio (`1500×1000` opaque `#FFFFFF` for `3:2`) so `--ref` preserves landscape framing, and **NEVER put third-party brand or studio names (`"Brand A × Brand B"`) inside image-generation `subject:` or `composition:` fields** (image models literally print them as fake collab banners, logos, or footers — translate every aesthetic cue into pure observable material, lighting, typography, and color physics!):
 
 ```text
-Flat 2D edge-to-edge horizontal brand identity manual double-page spread filling 100% of the frame (pure 2D editorial graphic design layout across a left page and right page with a subtle 1px vertical spine hairline at 50%; NOT a 3D mockup of an open book on a desk, NO curved pages, NO gutter shadow, NO outer table background).
-Reference 1 locks exact canonical symbol geometry and counterforms; Reference 2 locks exact bespoke wordmark letterforms; Reference 3 locks interior Swiss editorial margin proportions, 1px hairline weight, and bottom folio rhythm (do not copy its text); Reference 4 locks <material/Kelvin daylight or color ratio>.
-Spread thesis: <one clear chapter/module proposition — e.g., Split-Polarity Verbal Architecture / Symbol Blueprint / Chromatic Proportions / Product UI + Tokens / Hardware CMF>.
-Typography & hierarchy: monumental scale contrast with exact quoted display strings "<Title>" and "<Metric>", 45–55% active architectural negative space, concise 2–3 line caption zone, calibrated to <brand's 5-axis Subject-Native Register>.
-No 3D book on table, no page curl, no opposite-category typography or props, no boxed SaaS cards, no dense unreadable micro-text walls, no purple-blue neon glow, no watermarks.
+Flat 2D edge-to-edge horizontal brand identity manual double-page spread filling 100% of the frame (NOT a 3D mockup of an open book on a desk, NO curved pages, NO gutter shadow, NO outer table background).
+Reference 1 locks exact canonical symbol geometry and counterforms; Reference 2 locks exact bespoke wordmark letterforms; Reference 3 locks <paradigm-native visual/typographic grammar OR Wave-1 panoramic world cast & lighting DNA (do NOT copy its text)>; Reference 4 locks <material/lighting or chromatic ratio>.
+Spread spatial archetype: <choose 1 of the 6 non-repeating archetypes — e.g., 100% Continuous Panoramic Bleed (zero header/footer box chrome) / Full-Bleed Chromatic Immersion Chapter Breaker / Gutter-Crossing 72:28 Asymmetric Split / 3-Panel Poster Wall or 6-Frame 16:9 Launch Film / Monumental Quiet Manifesto (65%+ pure air) / Precision Specification Plate>.
+Typography & hierarchy: monumental scale contrast with exact quoted display strings "<Title>" and "<Metric>", calibrated strictly to the brand's selected paradigm and 5-axis Subject-Native Register.
+No 3D book on table, no page curl, no third-party brand logos or collab banners, no repetitive header/footer box chrome on panoramic spreads, no boxed SaaS cards, no dense unreadable micro-text walls, no watermarks.
 ```
 
 ## Standing Negative Constraints (append to every generation prompt)
