@@ -548,12 +548,12 @@ def compile_pages(
             continue
 
         if not isinstance(variants, list):
-            raise ValueError(f"page {page['id']!r}: variants must be an array")
+            raise TypeError(f"page {page['id']!r}: variants must be an array")
 
         branch_map: dict[str, str] = {}
         for v_idx, variant in enumerate(variants, start=1):
             if not isinstance(variant, dict):
-                raise ValueError(
+                raise TypeError(
                     f"page {page['id']!r}: variants[{v_idx - 1}] must be an object"
                 )
             raw_vid = slug(str(variant.get("id") or f"v{v_idx}"))
